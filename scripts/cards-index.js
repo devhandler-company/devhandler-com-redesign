@@ -1,6 +1,6 @@
 import { buildBlock } from './aem.js';
 import {
-  loadIndex, matchingArticles, normalizeArticles, safeURL, sortArticles,
+  loadIndex, matchingArticles, normalizeArticles, parseTags, safeURL, sortArticles,
 } from './blog-index.js';
 
 const DEFAULT_SOURCE = '/blog/query-index.json';
@@ -223,6 +223,55 @@ export async function decorateLatest(block, createCard) {
     console.error('Latest articles loading failed', error);
   }
   if (!list.children.length) block.hidden = true;
+}
+
+function pagePath(href) {
+  return new URL(href).pathname.replace(/\/$/, '').replace(/\.html$/, '');
+}
+
+/**
+ * Related articles: the newest other articles sharing a category or tag with the current
+ * page. Topics come from the page's own index record, then from its metadata. Without
+ * topics or matches the block and its section are hidden instead of showing an empty grid.
+ */
+export async function decorateRelated(block, createCard) {
+  const config = configOf(block);
+  const indexPath = config.queryindexlink || config.source || DEFAULT_SOURCE;
+  const source = safeURL(indexPath, document.baseURI);
+  const requested = Number(config.countofarticles || config.pagesize || 3);
+  const count = Number.isInteger(requested) && requested > 0 ? Math.min(requested, 12) : 3;
+  const list = node('ul', '', 'cards-list');
+  list.setAttribute('role', 'list');
+  block.replaceChildren(list);
+  try {
+    if (!source) throw new Error('Invalid index URL.');
+    const canonical = safeURL(document.querySelector('link[rel="canonical"]')?.getAttribute('href'));
+    const current = pagePath(canonical || window.location.href);
+    const records = await loadIndex(source);
+    const articles = normalizeArticles(records, source, {
+      template: config.pagetemplate, prefix: config.pathprefix || '/blog/',
+    });
+    const own = articles.find((article) => article.path === current);
+    const authored = [...document.querySelectorAll('meta[name="category"], meta[name="tags"], meta[property="article:tag"]')]
+      .flatMap((meta) => parseTags(meta.content));
+    const topics = new Set([...(own?.tags || []), ...authored].map((tag) => tag.toLowerCase()));
+    if (topics.size) {
+      const related = sortArticles(matchingArticles(
+        articles.filter((article) => article.path !== current),
+        topics,
+      )).slice(0, count);
+      const rows = buildBlock('cards', related.map(cardRow));
+      list.append(...[...rows.children].map((row) => createCard(row)).filter(Boolean));
+    }
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Related articles loading failed', error);
+  }
+  if (!list.children.length) {
+    block.hidden = true;
+    const section = block.closest('.section');
+    if (section) section.hidden = true;
+  }
 }
 
 /* Latest featured post: newest article from the index as the Featured card. */

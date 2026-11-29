@@ -12,6 +12,10 @@ function element(tag, text) {
   return node;
 }
 
+/** Anchor of the shared contact form section on blog pages. */
+const BLOG_FORM_ANCHOR = '#contact-us-form';
+const BLOG_CTA_TEXT = "We'd love to hear about your goals. Drop us a message today and make it real tomorrow";
+
 /** Shared migration for the authored legacy CTA on listing and article pages. */
 export function prepareBlogCTA(main) {
   main.querySelectorAll('.blog-lets-talk').forEach((legacy) => {
@@ -37,6 +41,20 @@ export function prepareBlogCTA(main) {
     const cta = buildBlock('cta', { elems: [...content.children] });
     legacy.replaceWith(cta);
   });
+  main.querySelectorAll('.cta a[href]').forEach((link) => link.setAttribute('href', BLOG_FORM_ANCHOR));
+  if (!main.querySelector('.cta')) {
+    const link = element('a', "Let's talk!");
+    link.href = BLOG_FORM_ANCHOR;
+    const heading = document.createElement('h2');
+    heading.append('Ready to get started?', document.createElement('br'), 'GET IN TOUCH!');
+    const strong = document.createElement('strong');
+    strong.append(link);
+    const action = document.createElement('p');
+    action.append(strong);
+    const section = document.createElement('div');
+    section.append(buildBlock('cta', { elems: [heading, element('p', BLOG_CTA_TEXT), action] }));
+    main.append(section);
+  }
 }
 
 /** Migrate the existing listing's document contracts without affecting article pages. */

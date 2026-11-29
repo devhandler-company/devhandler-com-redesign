@@ -115,6 +115,100 @@ export function isBlogArticle(doc) {
       && main.querySelector('.blog-hero, h1'))));
 }
 
+let authorsRequest;
+
+/** Authors sheet (name, title, image) is the source of truth for role and portrait. */
+function loadAuthors() {
+  if (!authorsRequest) {
+    authorsRequest = fetch(`${window.hlx.codeBasePath}/authors.json`)
+      .then((response) => (response.ok ? response.json() : { data: [] }))
+      .then((json) => json.data || [])
+      .catch(() => []);
+  }
+  return authorsRequest;
+}
+
+async function findAuthor(name) {
+  const key = toClassName(name);
+  return (await loadAuthors()).find((row) => toClassName(row.name || '') === key);
+}
+
+function authorPortrait(avatar, src) {
+  const portrait = safeURL(src);
+  if (!portrait) return;
+  avatar.querySelector('img')?.remove();
+  const image = element('img', '', 'blog-article-author-image');
+  image.src = portrait;
+  image.alt = '';
+  image.loading = 'lazy';
+  image.width = 48;
+  image.height = 48;
+  avatar.append(image);
+}
+
+/** Author card sits before Related articles. Name: page metadata; role and photo: authors sheet. */
+function addAuthorCard(doc, main, legacyAuthor) {
+  if (main.querySelector('.blog-article-author')) return;
+  const name = metadata(doc, 'author', 'article:author') || legacyAuthor;
+  if (!name) return;
+  const card = element('aside', '', 'blog-article-author');
+  card.setAttribute('aria-label', 'About the author');
+  const avatar = element('div', '', 'blog-article-author-avatar');
+  authorPortrait(avatar, metadata(doc, 'author-image'));
+  const who = element('div', '', 'blog-article-author-who');
+  who.append(element('p', name, 'blog-article-author-name'));
+  const setRole = (text) => {
+    if (!text) return;
+    let role = who.querySelector('.blog-article-author-role');
+    if (!role) {
+      role = element('p', '', 'blog-article-author-role');
+      who.append(role);
+    }
+    role.textContent = text;
+  };
+  setRole(metadata(doc, 'author-title', 'author-role', 'author-position', 'author-job-title'));
+  card.append(avatar, who);
+  findAuthor(name).then((author) => {
+    if (!author) return;
+    setRole(author.title);
+    authorPortrait(avatar, author.image);
+    const heroPortrait = main.querySelector('.hero-article-author');
+    if (heroPortrait && !heroPortrait.querySelector('img') && safeURL(author.image)) {
+      const image = element('img');
+      image.src = safeURL(author.image);
+      image.alt = '';
+      image.width = 40;
+      image.height = 40;
+      heroPortrait.prepend(image);
+    }
+  });
+  const section = element('div', '', 'blog-article-author-section');
+  section.append(card);
+  const related = main.querySelector('.blog-article-related');
+  if (related) related.before(section);
+  else {
+    const cta = [...main.children].find((child) => child.querySelector('.cta'));
+    if (cta) cta.before(section);
+    else main.append(section);
+  }
+}
+
+/** Related articles sit between the article body and the closing CTA, or last without a CTA. */
+function addRelatedArticles(main) {
+  if (main.querySelector('.cards.related')) return;
+  const heading = element('h2', 'Related articles');
+  const all = element('a', 'All posts');
+  all.href = '/blog';
+  const intro = buildBlock('section-intro', [[''], [{ elems: [heading] }], [''], [{ elems: [all] }]]);
+  const cards = buildBlock('cards', []);
+  cards.classList.add('insight', 'related');
+  const section = element('div', '', 'blog-article-related');
+  section.append(intro, cards);
+  const cta = [...main.children].find((child) => child.querySelector('.cta'));
+  if (cta) cta.before(section);
+  else main.append(section);
+}
+
 /** Normalize old documents before EDS decoration; keep native body content and blocks. */
 export function prepareBlogArticle(doc) {
   const main = doc.querySelector('main');
@@ -177,6 +271,8 @@ export function prepareBlogArticle(doc) {
     if (!section.textContent.trim() && !section.querySelector('img, iframe')) section.remove();
     else if (!section.querySelector('.hero.blog.article, .cta')) section.classList.add('blog-article-section');
   });
+  addRelatedArticles(main);
+  addAuthorCard(doc, main, byline && info.querySelector('.hero-article-author strong')?.textContent);
 }
 
 function decorateFigures(article) {

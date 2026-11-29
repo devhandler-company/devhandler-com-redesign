@@ -393,8 +393,13 @@ async function loadContactForm(main) {
       .filter((section) => section.querySelector('.block') || section.textContent.trim());
     const last = filled[filled.length - 1];
     // The form sits above a closing CTA, as it did on the Services pages.
-    if (last?.querySelector('.cta, [class*="lets-talk"]')) last.before(...sections);
-    else if (last && trailingIsEmpty(last)) last.after(...sections);
+    const blogPage = document.body.classList.contains('blog-article-page')
+      || document.body.classList.contains('blog-listing-page');
+    // Blog pages end with the CTA, which leads down to the form.
+    if (last?.querySelector('.cta, [class*="lets-talk"]')) {
+      if (blogPage) last.after(...sections);
+      else last.before(...sections);
+    } else if (last && trailingIsEmpty(last)) last.after(...sections);
     else main.append(...sections);
   } catch (error) {
     // eslint-disable-next-line no-console

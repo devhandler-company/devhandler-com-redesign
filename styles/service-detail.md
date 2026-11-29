@@ -67,6 +67,7 @@ Use one two-column **Cards (case, featured-case, placeholder-media)** table:
 | Field | Content |
 | --- | --- |
 | Image | Optional inline image with meaningful alt text |
+| Image (desktop) | Optional. Inline image shown from 900px up (520×680 portrait); `Image` stays the mobile image |
 | Topics | Plain text, for example client and industry |
 | Title | Required plain or linked title |
 | Summary | Plain-text summary |

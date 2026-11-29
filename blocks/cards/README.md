@@ -67,6 +67,20 @@ The table may contain only its heading row. Optional labelled rows:
 Articles are ordered newest first by `lastModified`. If the index fails to load
 or returns no matching articles, the block is hidden instead of showing an empty grid.
 
+## Related articles variant
+
+Name the block `Cards (insight, related)`. It shows other articles from the blog query
+index that share a category or tag with the current page, as regular Insight cards, newest
+first. The current article is excluded. Blog article pages add it automatically before the
+CTA, below a Section Intro (`Related articles`, link `All posts` to `/blog`); authors do not
+create it. Place a manual table in the Doc only to override the position.
+
+The page's topics come from its own `/blog/query-index.json` record (`category`, `tags`),
+then from its `Category` / `article:tag` / `Tags` metadata. Optional labelled rows match the
+Latest variant (`countOfArticles`, default 3, max 12; `queryIndexLink`; `pageTemplate`;
+`Path prefix`). Without topics or matching articles, or if the index fails to load, the block
+and its whole section are hidden.
+
 ## Featured post variant
 
 Name the block `Cards (featured)`. The first authored row is normally the only featured card.
@@ -111,6 +125,10 @@ from labelled two-column rows: Image, Topics, Title, Summary, repeated Metric
 rows (value and label in separate paragraphs), and Link. All except Title are
 optional; unlinked titles and CTA labels remain static. The placeholder reserves
 space without requesting an image. This modifier does not change regular cases.
+
+Optional `Image (desktop)` row (second cell: an inline image) swaps the picture
+from 900px up, e.g. a 520×680 portrait matching the media column, while the
+`Image` row stays the mobile image. Without an `Image` row it is ignored.
 
 Add `media-right` (`Cards (case, featured-case, media-right)`) to place the
 image on the right and the content on the left from 900px up. Below 900px the

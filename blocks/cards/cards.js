@@ -69,6 +69,37 @@ function appendMedia(article, cell, fallbackAlt, reserveSpace = false) {
   return media;
 }
 
+/**
+ * Optional `Image (desktop)` row: from 900px the card shows this image (e.g. a 520×680
+ * portrait) while the main Image row stays the mobile image. Ignored without a main image.
+ */
+function addDesktopSource(media, cell) {
+  const picture = media?.querySelector('picture');
+  const desktop = mediaSource(cell);
+  if (!picture || !desktop) return;
+  let url;
+  try { url = new URL(desktop.src, window.location.href); } catch { return; }
+  const { pathname } = url;
+  const extension = pathname.split('.').pop().toLowerCase();
+  const types = {
+    webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+  };
+  if (!types[extension]) return;
+  const widths = (format) => [520, 1040].map((width) => `${pathname}?width=${width}&format=${format}&optimize=medium ${width}w`).join(', ');
+  const fragments = [
+    ['image/webp', widths('webply')],
+    [types[extension] === 'image/webp' ? 'image/jpeg' : types[extension], widths(extension === 'png' ? 'png' : 'pjpg')],
+  ];
+  fragments.reverse().forEach(([type, srcset]) => {
+    const source = document.createElement('source');
+    source.media = '(width >= 900px)';
+    source.type = type;
+    source.srcset = srcset;
+    source.sizes = '(width >= 1100px) 520px, 50vw';
+    picture.prepend(source);
+  });
+}
+
 function appendText(parent, className, text, tagName = 'p') {
   if (!text) return null;
   const element = document.createElement(tagName);
@@ -315,7 +346,8 @@ function createFeaturedCaseCard(block) {
   const titleData = createEditorialHeading(fields.get('title'));
   if (!titleData) return null;
   const { item, article } = createCard();
-  appendMedia(article, fields.get('image'), `${titleData.title} case study image`);
+  const media = appendMedia(article, fields.get('image'), `${titleData.title} case study image`);
+  addDesktopSource(media, fields.get('image (desktop)'));
   const content = document.createElement('div');
   content.className = 'cards-case-content';
   appendText(content, 'cards-proof-topics', textParts(fields.get('topics')).join(' '));
@@ -530,6 +562,9 @@ export default async function decorate(block) {
       if (block.classList.contains('latest')) {
         const { decorateLatest } = await import('../../scripts/cards-index.js');
         await decorateLatest(block, createInsightCard);
+      } else if (block.classList.contains('related')) {
+        const { decorateRelated } = await import('../../scripts/cards-index.js');
+        await decorateRelated(block, createInsightCard);
       } else if ([...block.children].some((row) => row.children.length === 2
         && /^(queryindexlink|source)$/.test(row.firstElementChild.textContent
           .trim().toLowerCase().replace(/[^a-z0-9]/g, '')))) {
