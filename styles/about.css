@@ -34,6 +34,11 @@
   margin-top: var(--spacing-32);
 }
 
+/* Team photo mosaic closes the story section, after the founder quote. */
+.about-page main > .section.about-story > .gallery-wrapper {
+  margin-top: var(--spacing-48);
+}
+
 .about-page main > .section.about-numbers {
   padding-top: 0;
 }

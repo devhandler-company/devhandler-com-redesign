@@ -5,7 +5,7 @@ Metadata: `Template: about-page, no-form`. Page CSS (`styles/about.css`) only se
 | Section style | Blocks |
 | --- | --- |
 | (none) | Hero (about): Content row, two `Trust` rows (image path first paragraph) |
-| about-story | Section Intro, Columns (story), Quote (founder: Eyebrow, Quote, Author, Role, Portrait) |
+| about-story | Section Intro, Columns (story), Quote (founder: Eyebrow, Quote, Author, Role, Portrait), Gallery (mosaic) with the team photos |
 | about-mission | Section Intro, Cards (panel): title + description per row |
 | about-numbers | Stats (tiles) |
 | about-different | Section Intro, Cards (reason, four-up) |
