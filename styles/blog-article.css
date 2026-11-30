@@ -451,7 +451,7 @@
   .blog-article-page main > .blog-article-layout {
     grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
     gap: var(--spacing-80);
-    padding-block: var(--spacing-64) var(--spacing-96);
+    padding-block: var(--spacing-64) var(--spacing-48);
   }
 
   .blog-article-sidebar {
@@ -512,7 +512,7 @@
 .blog-article-page main > .blog-article-author-section {
   box-sizing: border-box;
   width: min(var(--grid-max-width), 100% - 32px);
-  margin: var(--spacing-48) auto 0;
+  margin: var(--spacing-24) auto 0;
 }
 
 .blog-article-author {
