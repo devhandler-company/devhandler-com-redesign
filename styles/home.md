@@ -16,6 +16,7 @@ Google Docs conversion can merge tables that touch. After Preview, check that
 | home-partners | Client Logos (roster) |
 | home-context | Section Intro, AEM Context (mobile-portrait) |
 | home-reviews | Section Intro, Reviews (contained), authored rating paragraph |
+| home-team | Section Intro, Gallery (mosaic): one team photo per row, strongest group shot first |
 | home-blog | Section Intro, Cards (insight, placeholder-media) |
 | home-office | Section Intro, inline map image and ordinary legend paragraphs |
 | home-process | Section Intro (button), List |

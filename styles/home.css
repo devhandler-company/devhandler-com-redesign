@@ -1114,3 +1114,25 @@
     gap: var(--spacing-32);
   }
 }
+
+/* Team photos: align the mosaic with the Section Intro; the mobile strip bleeds right. */
+.home-page .home-team .gallery-wrapper {
+  box-sizing: border-box;
+  max-width: var(--grid-max-width);
+  padding: 0 0 0 var(--grid-margin-mobile);
+}
+
+.home-page .home-team .gallery .gallery-list {
+  padding-right: var(--grid-margin-mobile);
+  scroll-padding-inline: var(--grid-margin-mobile);
+}
+
+@media (width >= 900px) {
+  .home-page .home-team .gallery-wrapper {
+    padding-inline: 0;
+  }
+
+  .home-page .home-team .gallery .gallery-list {
+    padding-right: 0;
+  }
+}
