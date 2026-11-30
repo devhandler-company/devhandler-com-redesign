@@ -515,6 +515,12 @@
   margin: var(--spacing-24) auto 0;
 }
 
+/* The section's inner wrapper gets the global 32px inline padding; drop it so the card
+   lines up with the Related articles heading. */
+.blog-article-page main > .blog-article-author-section > div {
+  padding-inline: 0;
+}
+
 .blog-article-author {
   display: flex;
   align-items: center;
