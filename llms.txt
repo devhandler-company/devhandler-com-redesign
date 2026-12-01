@@ -1,0 +1,62 @@
+# DevHandler
+
+> DevHandler is an Adobe Silver Solution Partner that migrates, builds and runs Adobe Experience Manager (AEM) and Edge Delivery Services platforms. Engineering teams hire us for AEM as a Cloud Service migrations, AEM development, partner takeovers, translation connectors, accessibility and AI search visibility.
+
+- Website: https://www.devhandler.com/
+- Contact: connect@devhandler.com
+- Free AEM audit: https://www.devhandler.com/#contact-us-form
+- LinkedIn: https://www.linkedin.com/company/devhandler
+- Clutch reviews: https://clutch.co/profile/devhandler
+
+## Services
+
+- [AEM services overview](https://www.devhandler.com/services): Cloud Service migration, development, Edge Delivery Services, connectors and support from an Adobe Silver Solution Partner.
+- [AEM Migration to Cloud Service](https://www.devhandler.com/services/aem-migration-to-cloud-service): Move on-premise or AMS AEM to AEM as a Cloud Service: code, content, integrations and release pipelines, cut over on a plan.
+- [AEM Development](https://www.devhandler.com/services/aem-development): AEM development as a project or a dedicated team: components, headless APIs, integrations, senior AEM engineers.
+- [AEM Partner Change](https://www.devhandler.com/services/aem-partner-change): Take over a stalled AEM implementation from another partner and keep the release on track.
+- [Edge Delivery Services](https://www.devhandler.com/services/edge-delivery-services): Edge Delivery Services development for AEM teams: new sites, migrations, blocks and authoring setup.
+- [AEM Translation Integration](https://www.devhandler.com/services/aem-translation-integration): Translation connector development: file submission, metadata, job status and return flows for AEM Cloud Service and 6.5.
+- [AEM Run & Operate](https://www.devhandler.com/services/aem-support): Managed services for live AEM platforms: development, releases and production support on AEM Cloud Service and 6.5.
+- [AEM Guides](https://www.devhandler.com/services/aem-guides): AEM Guides implementation, customization and DITA content migration for technical documentation teams.
+- [AEM Accessibility](https://www.devhandler.com/services/aem-accessibility): Accessibility audit and fixes for WCAG 2.2 AA and the European Accessibility Act.
+- [AI Search Visibility](https://www.devhandler.com/services/ai-search-visibility): Free check of what AI crawlers can read on one URL, plus fixes for AEM sites.
+- [Adobe Data and Analytics](https://www.devhandler.com/services/adobe-data-analytics): Experience Platform, Real-Time CDP, Journey Optimizer, CJA, Workfront and App Builder around AEM.
+- [AEM SEO](https://www.devhandler.com/technical-seo): Bring an existing SEO audit; we show where each fix lives in AEM and build it.
+
+## Case studies
+
+- [All case studies](https://www.devhandler.com/our-work)
+- [Magento to AEM migration for a retailer](https://www.devhandler.com/our-work/prinova): About 2,000 product pages moved to AEM Content Fragments, old URLs redirected, Algolia search kept.
+- [Sitecore to AEM and React for a cruise booking area](https://www.devhandler.com/our-work/msc-cruises): 20 pages and 40 components, including payments and refunds.
+- [On-premise AEM to Cloud Service for a European healthcare brand](https://www.devhandler.com/our-work/amplifon): Migration plus a rebuilt component library in about three months.
+- [Delivery rescue for urgent AEM event pages](https://www.devhandler.com/our-work/global-health-saudi): A 4-person team shipped on a fixed date after the incumbent partner stalled.
+- [Multi-site AEM platform for a gift-card retailer](https://www.devhandler.com/our-work/giftcards): US and UK storefronts on AEM as a Cloud Service and a proof of concept for partner sites.
+- [AEM translation connector for Cloud Service and 6.5](https://www.devhandler.com/our-work/translation-connector): One AI and human translation connector, shipped on the planned date.
+
+## Blog
+
+- [From Ukraine to the World: Adobe Tech Excellence](https://www.devhandler.com/blog/from-ukraine-to-the-world-leveraging-eastern-european-tech-excellence): How Ukraine-based Adobe experts deliver resilient, world-class AEM and EDS solutions: faster publishing, stronger KPIs, and edge-first performance.
+- [A Year at DevHandler: AEM Edge, AI & What’s Next](https://www.devhandler.com/blog/a-year-at-devhandler-what-we-built-what-we-learned-and-whats-next): What DevHandler delivered in 2025: faster publishing with EDS and Docs, better performance, stronger release readiness, privacy-first personalization.
+- [AI Content at Scale in AEM: 2026 Playbook](https://www.devhandler.com/blog/ai-generated-content-at-scale-in-aem-2026-playbook): A practical 2026 blueprint to operationalize AI-assisted content in AEM: workflows, governance, compliance, performance, and GEO-ready measurement.
+- [Global-First GEO Strategy with Adobe EDS & AEM Sites](https://www.devhandler.com/blog/global-first-playbook-geo-strategies-multilingual-readiness-with-adobe-eds-and-aem-sites): Build a global-first GEO strategy with Adobe Edge Delivery Services and AEM Sites: AI visibility, multilingual SEO, Core Web Vitals, scalability.
+- [AEM Cloud Security in 2026: Threat Modeling vs On-Prem](https://www.devhandler.com/blog/aem-cloud-security-in-2026-threat-modeling-what-changed-vs-on-prem): A 2026 security blueprint for AEM as a Cloud Service: shared responsibility, pipeline hardening, identity controls, Dispatcher/CDN risks, go-live checks.
+- [WCAG 2.2 in 2026: What Enterprises Must Fix](https://www.devhandler.com/blog/wcag-2-2-in-2026-what-enterprises-must-fix-now-aa-realities): A practical enterprise guide to WCAG 2.2 in 2026: focus visibility, dragging alternatives, target size, authentication, testing and prioritization.
+- [AEM Translation Ops Copilot: MCP Prototype](https://www.devhandler.com/blog/aem-translation-ops-copilot-devhandler-mcp-driven-prototype-on-azure-ai-foundry): DevHandler's prototype AI copilot for AEM translation ops: Azure AI Foundry, a BFF and MCP tools cut discovery, execution and troubleshooting friction.
+- [Is Your Enterprise Website Citable in AI Search?](https://www.devhandler.com/blog/is-your-enterprise-website-citable-in-ai-search): Learn how to make your enterprise website citable in AI search using Adobe’s LLM Optimizer and DevHandler’s GEO checklist.
+- [Future of Enterprise Digital Experiences: 5 Trends for 2026](https://www.devhandler.com/blog/future-of-enterprise-digital-experiences-5-trends-for-2026): Five must-know trends – from AI content assistants to edge delivery and composable CMS – set to define digital experiences in 2026.
+- [Adobe EDS vs AEM Sites – DevHandler Case Study](https://www.devhandler.com/blog/document-based-content-authoring-in-adobe-edge-delivery-services-vs-classic-aem-sites-devhandler-s-experience): How DevHandler built a fast site on Adobe Edge Delivery Services with document-based authoring, beating classic AEM Sites on speed and Core Web Vitals.
+- [How AEM Transforms Businesses and Why It Works](https://www.devhandler.com/blog/how-aem-transforms-businesses-and-why-it-works): How tailored Adobe Experience Manager solutions drive digital transformation: custom components, headless integrations and reliable deployments.
+- [Optimizing AEM performance for large-scale projects](https://www.devhandler.com/blog/optimizing-aem-performance-for-large-scale-projects): AEM performance for large-scale projects: caching, query optimization, load balancing and proactive monitoring for fast, scalable, reliable experiences.
+- [The role of AEM in building headless solutions](https://www.devhandler.com/blog/the-role-of-aem-in-building-headless-solutions): How AEM powers headless solutions: modular content, API-driven architecture and custom workflows for consistent omnichannel experiences, by DevHandler.
+- [Why Do You Need Adobe Experience Manager (AEM)? 🚀](https://www.devhandler.com/blog/why-do-you-need-aem): Why Adobe Experience Manager is essential for modern digital experiences: simpler content management, personalization and scale as your business grows.
+- [Mastering Caching in Adobe Experience Manager](https://www.devhandler.com/blog/caching-in-aem-for-download-speed): AEM caching strategies for faster sites: Dispatcher, HTL, browser and OSGi caching to speed up content delivery and lower server load.
+- [Why Custom AEM Components Are Key to Scalable Projects](https://www.devhandler.com/blog/customization-of-components-in-aem): How custom Adobe Experience Manager components improve performance, streamline content workflows and fit unique business needs, with tips from DevHandler.
+- [5 Essential Types of Testing for Your AEM Projects](https://www.devhandler.com/blog/5-types-of-testing-for-aem-projects): The 5 types of testing every Adobe Experience Manager project needs, from unit tests to security audits, and how DevHandler keeps AEM sites scalable.
+- [Working with Editable Templates in AEM](https://www.devhandler.com/blog/working-with-editable-templates-in-aem): Editable Templates in Adobe Experience Manager: flexible design, faster content creation and smooth integration with front-end frameworks like React.
+- [AEM as a catalyst for business scaling](https://www.devhandler.com/blog/aem-as-a-catalyst-for-business-scaling): Scale your business with Adobe Experience Manager: custom AEM solutions, data-driven insights and end-to-end digital transformation from DevHandler.
+- [AEM and Edge Delivery Blog](https://www.devhandler.com/blog): Articles from DevHandler engineers on Adobe Experience Manager, Edge Delivery Services, AEM migration, accessibility and AI search visibility.
+
+## Company
+
+- [About DevHandler](https://www.devhandler.com/about): How the team grew since 2014 and how we deliver AEM projects.
+- [Privacy Policy](https://www.devhandler.com/privacy)
