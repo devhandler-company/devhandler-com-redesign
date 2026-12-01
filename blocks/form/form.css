@@ -436,3 +436,9 @@ main .form-thank-you p {
   overflow: hidden;
 }
 /* stylelint-enable no-descending-specificity */
+
+main .form-consent-label a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

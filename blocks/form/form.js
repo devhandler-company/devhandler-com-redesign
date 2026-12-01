@@ -153,7 +153,7 @@ function buildField(tag, type, name, labelText, required, instanceId, labelled) 
   return wrapper;
 }
 
-function buildConsent(labelled) {
+function buildConsent() {
   const wrapper = document.createElement('div');
   wrapper.className = 'form-consent';
 
@@ -166,9 +166,21 @@ function buildConsent(labelled) {
   checkbox.required = true;
 
   const text = document.createElement('span');
-  text.textContent = labelled
-    ? 'I accept Privacy Policy and Cookie Policy*'
-    : 'I accept the Privacy Policy and Cookie Terms*';
+  const link = (href, linkText) => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = linkText;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  };
+  text.append(
+    'I accept the ',
+    link('/privacy', 'Privacy Policy'),
+    ' and ',
+    link('/privacy', 'Cookie Policy'),
+    '*',
+  );
 
   label.append(checkbox, text);
   wrapper.append(label);
@@ -205,11 +217,11 @@ function buildFields(instanceId, labelled) {
   fields.className = 'form-fields';
   fields.append(
     buildField('input', 'text', 'name', 'Full name*', true, instanceId, labelled),
-    buildField('input', 'tel', 'phone', 'Phone number*', true, instanceId, labelled),
+    buildField('input', 'tel', 'phone', 'Phone number', false, instanceId, labelled),
     buildField('input', 'email', 'email', 'Enter your email*', true, instanceId, labelled),
     buildField('input', 'text', 'industry', 'Enter your project industry', false, instanceId, labelled),
     buildField('textarea', null, 'description', 'Describe your project', false, instanceId, labelled),
-    buildConsent(labelled),
+    buildConsent(),
     buildHoneypot(instanceId),
   );
   return fields;
