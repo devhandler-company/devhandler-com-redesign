@@ -226,6 +226,38 @@ function addRelatedArticles(main) {
 }
 
 /** Normalize old documents before EDS decoration; keep native body content and blocks. */
+/** Older articles use Accordion (one cell: H3 question + answer) and Blog Tip blocks. */
+function migrateLegacyBlocks(main) {
+  main.querySelectorAll(':scope > div > .accordion').forEach((legacy) => {
+    const rows = [...legacy.children].map((row) => {
+      const cell = row.firstElementChild;
+      const question = cell?.querySelector('h2, h3, h4');
+      if (!cell || !question) return null;
+      const title = question.textContent.replace(/^\s*Q:\s*/i, '').trim();
+      question.remove();
+      const first = cell.querySelector('p > strong:first-child');
+      if (first && /^A:$/i.test(first.textContent.trim())) first.remove();
+      const answer = element('div');
+      answer.append(...cell.childNodes);
+      return [title, { elems: [...answer.childNodes] }];
+    }).filter(Boolean);
+    if (rows.length) legacy.replaceWith(buildBlock('faq', rows));
+  });
+  main.querySelectorAll(':scope > div > .blog-tip').forEach((legacy) => {
+    const cell = legacy.querySelector(':scope > div > div');
+    if (!cell) return;
+    // A short bold lead ending with a colon ("Mini case vignette:") becomes the label.
+    const lead = cell.querySelector(':scope > strong:first-child, :scope > p:first-child > strong:first-child');
+    const leadText = lead?.textContent.trim() || '';
+    const label = /^.{1,40}:$/.test(leadText) ? leadText.slice(0, -1).trim() : '';
+    if (label) lead.remove();
+    const rows = [];
+    if (label) rows.push(['Label', label]);
+    rows.push(['Content', { elems: [...cell.childNodes] }]);
+    legacy.replaceWith(buildBlock('callout', rows));
+  });
+}
+
 export function prepareBlogArticle(doc) {
   const main = doc.querySelector('main');
   if (!main || doc.body.classList.contains('blog-article-page')) return;
@@ -282,6 +314,7 @@ export function prepareBlogArticle(doc) {
     } else main.prepend(heroSection);
   }
   main.querySelectorAll('.blog-table-of-contents').forEach((toc) => toc.remove());
+  migrateLegacyBlocks(main);
   prepareBlogCTA(main);
   [...main.children].forEach((section) => {
     if (!section.textContent.trim() && !section.querySelector('img, iframe')) section.remove();
