@@ -146,6 +146,11 @@ main > .section > .client-logos-wrapper {
   border: 0;
 }
 
+/* Without a light surface, LanguageWire's dark lettering disappears on the dark page. */
+.client-logos .client-logos-item:not(.client-logos-light) img[src*='/languagewire'] {
+  filter: brightness(0) invert(1);
+}
+
 @media (width >= 900px) {
   .client-logos.strip img {
     height: var(--spacing-64);
