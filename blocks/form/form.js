@@ -3,6 +3,8 @@ const DEFAULT_THANK_YOU_MESSAGE = "We've received your message and will be in to
 const DEFAULT_SUBMIT_LABEL = 'Submit';
 const DEFAULT_SCHEDULE_LABEL = 'Schedule a call';
 const ERROR_MESSAGE = 'Something went wrong. Please try again.';
+// Honeypot: humans never see this field, simple bots fill every input.
+const HONEYPOT_NAME = 'website';
 
 let instanceCount = 0;
 
@@ -173,6 +175,31 @@ function buildConsent(labelled) {
   return wrapper;
 }
 
+/**
+ * Off-screen trap field. Not display:none, because some bots skip hidden inputs.
+ * Out of tab order and hidden from assistive tech so real visitors never reach it.
+ */
+function buildHoneypot(instanceId) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'form-hp';
+  wrapper.setAttribute('aria-hidden', 'true');
+
+  const fieldId = `form-${instanceId}-${HONEYPOT_NAME}`;
+  const label = document.createElement('label');
+  label.htmlFor = fieldId;
+  label.textContent = 'Leave this field empty';
+
+  const field = document.createElement('input');
+  field.type = 'text';
+  field.id = fieldId;
+  field.name = HONEYPOT_NAME;
+  field.tabIndex = -1;
+  field.autocomplete = 'off';
+
+  wrapper.append(label, field);
+  return wrapper;
+}
+
 function buildFields(instanceId, labelled) {
   const fields = document.createElement('div');
   fields.className = 'form-fields';
@@ -183,6 +210,7 @@ function buildFields(instanceId, labelled) {
     buildField('input', 'text', 'industry', 'Enter your project industry', false, instanceId, labelled),
     buildField('textarea', null, 'description', 'Describe your project', false, instanceId, labelled),
     buildConsent(labelled),
+    buildHoneypot(instanceId),
   );
   return fields;
 }
@@ -236,10 +264,23 @@ function buildThankYou(config) {
   return { thankYou, heading };
 }
 
+function showThankYou(form, config) {
+  const { thankYou, heading } = buildThankYou(config);
+  form.replaceWith(thankYou);
+  heading.focus();
+}
+
 function handleSubmit(form, endpoint, config) {
+  const renderedAt = Date.now();
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+
+    // Bot filled the trap: pretend it worked, send nothing, track nothing.
+    if (form.elements[HONEYPOT_NAME]?.value) {
+      showThankYou(form, config);
+      return;
+    }
 
     const submit = form.querySelector('.form-submit');
     const schedule = form.querySelector('.form-schedule');
@@ -250,6 +291,8 @@ function handleSubmit(form, endpoint, config) {
 
     try {
       const data = Object.fromEntries(new FormData(form).entries());
+      // Time on form, checked by the Worker: instant submits are scripts.
+      data.elapsed = Date.now() - renderedAt;
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -264,9 +307,7 @@ function handleSubmit(form, endpoint, config) {
         });
       }
 
-      const { thankYou, heading } = buildThankYou(config);
-      form.replaceWith(thankYou);
-      heading.focus();
+      showThankYou(form, config);
     } catch {
       error.hidden = false;
       submit.disabled = false;

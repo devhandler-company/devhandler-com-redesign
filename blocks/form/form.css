@@ -426,4 +426,13 @@ main .form-thank-you p {
     gap: var(--spacing-24);
   }
 }
+
+/* Honeypot: off-screen, not display:none, so bots still fill it */
+.form .form-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 /* stylelint-enable no-descending-specificity */
