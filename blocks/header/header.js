@@ -245,8 +245,8 @@ function syncContactActions(nav) {
     const authored = link.getAttribute('href') || '';
     if (!link.dataset.contactAction && !authored.endsWith(`#${CONTACT_ANCHOR}`)) return;
     link.dataset.contactAction = 'true';
-    item.hidden = !formId;
-    if (formId) link.setAttribute('href', `#${formId}`);
+    // Pages without a form (404, fragments) send visitors to the form on Home.
+    link.setAttribute('href', formId ? `#${formId}` : `/#${CONTACT_ANCHOR}`);
   });
 }
 

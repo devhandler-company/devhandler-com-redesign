@@ -32,6 +32,11 @@ function timestamp(value) {
   return Number.isFinite(parsed) && Math.abs(parsed) <= 8.64e15 ? parsed : 0;
 }
 
+/** Index titles are SEO titles; cards drop the site suffix. */
+function cleanTitle(value) {
+  return text(value).replace(/\s*[|\u2013\u2014-]\s*DevHandler\s*$/i, '');
+}
+
 export function normalizeArticles(records, source, options = {}) {
   const prefix = options.prefix || '/blog/';
   const seen = new Set();
@@ -51,12 +56,14 @@ export function normalizeArticles(records, source, options = {}) {
     const categories = parseTags(record.category);
     const tags = [...categories, ...parseTags(record.tags)];
     const uniqueTags = [...new Map(tags.map((tag) => [tag.toLowerCase(), tag])).values()];
-    const date = timestamp(record.lastModified);
+    // Authored publication date first; lastModified changes on every republish.
+    const date = timestamp(record.publicationDate || record['publication-date'] || record.date
+      || record['published-date'] || record.datePublished) || timestamp(record.lastModified);
     const readingTime = record.readingTime || record['reading-time'] || record.readTime;
     return [{
       path,
       href,
-      title: text(record.title),
+      title: cleanTitle(record.title),
       description: text(record.description),
       image: safeURL(record.image, source),
       category: categories[0] || uniqueTags[0] || '',

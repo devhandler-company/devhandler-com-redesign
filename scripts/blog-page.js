@@ -46,7 +46,7 @@ export function prepareBlogCTA(main) {
     const link = element('a', "Let's talk!");
     link.href = BLOG_FORM_ANCHOR;
     const heading = document.createElement('h2');
-    heading.append('Ready to get started?', document.createElement('br'), 'GET IN TOUCH!');
+    heading.append('Ready to get started?', document.createElement('br'), 'Get in touch');
     const strong = document.createElement('strong');
     strong.append(link);
     const action = document.createElement('p');

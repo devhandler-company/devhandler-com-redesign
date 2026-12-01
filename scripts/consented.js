@@ -23,15 +23,23 @@ function startGoogleAnalytics() {
   });
 }
 
-function startClarity() {
-  if (window.clarity) window.clarity('consent');
-  if (clarityStarted) return;
-  clarityStarted = true;
+const CLARITY_GRANTED = { ad_Storage: 'denied', analytics_Storage: 'granted' };
+const CLARITY_DENIED = { ad_Storage: 'denied', analytics_Storage: 'denied' };
+
+/** Clarity's queue stub. Calls made before the tag loads replay from window.clarity.q. */
+function ensureClarityQueue() {
   window.clarity = window.clarity || function clarity() {
     // Clarity's queue needs the arguments object
     // eslint-disable-next-line prefer-rest-params
     (window.clarity.q = window.clarity.q || []).push(arguments);
   };
+}
+
+function startClarity() {
+  ensureClarityQueue();
+  window.clarity('consentv2', CLARITY_GRANTED);
+  if (clarityStarted) return;
+  clarityStarted = true;
   loadScript(`https://www.clarity.ms/tag/${CLARITY_ID}`).catch(() => {
     clarityStarted = false;
   });
@@ -59,6 +67,6 @@ function clearCookies() {
 export function disableAnalytics() {
   window[`ga-disable-${GA_ID}`] = true;
   if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
-  if (window.clarity) window.clarity('consent', false);
+  if (window.clarity) window.clarity('consentv2', CLARITY_DENIED);
   clearCookies();
 }

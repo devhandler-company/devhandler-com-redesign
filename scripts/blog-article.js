@@ -54,6 +54,21 @@ async function loadArticleMetadata(doc, info) {
   } catch { /* Keep authored metadata and estimated reading time if the index is unavailable. */ }
 }
 
+/** Adds the authored date to the BlogPosting JSON-LD when the metadata omits it. */
+function addPostingDates(doc, isoDate) {
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+    try {
+      const data = JSON.parse(script.textContent);
+      const nodes = Array.isArray(data) ? data : data['@graph'] || [data];
+      const posting = nodes.find((node) => [].concat(node?.['@type']).includes('BlogPosting'));
+      if (!posting || posting.datePublished) return;
+      posting.datePublished = isoDate;
+      posting.dateModified = posting.dateModified || isoDate;
+      script.textContent = JSON.stringify(data);
+    } catch { /* Malformed authored JSON-LD stays untouched. */ }
+  });
+}
+
 function articleMetadata(doc, main, byline) {
   const info = element('div', '', 'hero-article-meta');
   const legacy = byline?.textContent.trim().match(/^By\s+(.+?)(?:\s*\|\s*Published\s+(.+))?$/i);
@@ -85,6 +100,7 @@ function articleMetadata(doc, main, byline) {
     }).format(date));
     time.dateTime = date.toISOString().slice(0, 10);
     info.append(time);
+    addPostingDates(doc, time.dateTime);
   } else if (dateText) info.append(element('span', dateText));
   const copy = main.cloneNode(true);
   copy.querySelectorAll('.hero, .blog-hero, .blog-lets-talk, .cta, .blog-table-of-contents')

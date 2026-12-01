@@ -256,6 +256,13 @@ function handleSubmit(form, endpoint, config) {
         body: JSON.stringify(data),
       });
       if (!response.ok) throw new Error(`Submission failed: ${response.status}`);
+      // GA4 only exists after analytics consent; without it this is a no-op.
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', {
+          form_id: form.closest('.section')?.id || 'contact-form',
+          page_path: window.location.pathname,
+        });
+      }
 
       const { thankYou, heading } = buildThankYou(config);
       form.replaceWith(thankYou);
