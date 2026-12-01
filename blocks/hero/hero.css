@@ -144,7 +144,7 @@ main > .section > .hero-wrapper:has(> .hero:is(.home, .services, .blog, .about))
 .hero.home .hero-content > p {
   max-width: 760px;
   margin: var(--spacing-24) auto 0;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: var(--type-body-sm-font-size);
   font-weight: var(--type-body-sm-font-weight);
   line-height: var(--type-body-sm-line-height);
@@ -445,7 +445,7 @@ main > .section > .hero-wrapper:has(> .hero:is(.home, .services, .blog, .about))
 .hero:is(.services, .blog, .about) .hero-content > p:not(.hero-eyebrow) {
   max-width: 720px;
   margin-top: var(--spacing-24);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-family: var(--type-body-sm-font-family);
   font-size: var(--type-body-sm-font-size);
   font-weight: var(--type-body-sm-font-weight);

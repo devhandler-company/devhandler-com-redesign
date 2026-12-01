@@ -304,6 +304,17 @@ function decorateFigures(article) {
       figure.append(text);
       caption.remove();
     }
+    const image = figure.querySelector('img');
+    if (image && !image.alt.trim()) {
+      // Docs images rarely carry alt text: use the caption, else the section heading above.
+      const captionText = figure.querySelector('figcaption')?.textContent
+        .replace(/^Figure\s*\d*\s*[:.]?\s*/i, '').trim();
+      let heading = paragraph.previousElementSibling;
+      while (heading && !heading.matches('h2, h3, h4')) heading = heading.previousElementSibling;
+      const alt = captionText || heading?.textContent.trim()
+        || document.querySelector('main h1')?.textContent.trim();
+      if (alt) image.alt = alt;
+    }
     paragraph.replaceWith(figure);
   });
 }

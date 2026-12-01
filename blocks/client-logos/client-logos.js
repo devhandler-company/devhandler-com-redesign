@@ -47,7 +47,9 @@ export default function decorate(block) {
     if (url) {
       const img = authoredImage || document.createElement('img');
       const picture = authoredImage?.closest('picture');
-      img.alt = '';
+      // The logo carries the client name; the visually hidden label is skipped to avoid a repeat.
+      img.alt = name;
+      label.setAttribute('aria-hidden', 'true');
       img.loading = 'lazy';
       img.decoding = 'async';
       // The cell reserves a fixed image slot; names remain readable if loading fails.
@@ -60,6 +62,7 @@ export default function decorate(block) {
       }
       img.addEventListener('error', () => {
         item.classList.remove('client-logos-has-image');
+        label.removeAttribute('aria-hidden');
         (picture || img).remove();
       }, { once: true });
       if (!authoredImage) img.src = url;
@@ -67,6 +70,7 @@ export default function decorate(block) {
       item.append(picture || img);
       if (img.complete && !img.naturalWidth && img.getAttribute('src')) {
         item.classList.remove('client-logos-has-image');
+        label.removeAttribute('aria-hidden');
         (picture || img).remove();
       }
     }

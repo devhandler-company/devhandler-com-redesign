@@ -65,6 +65,12 @@ export default function decorate(block) {
   const images = [...block.querySelectorAll('img')];
   if (!images.length) { block.replaceChildren(); return; }
 
+  // Authors often leave alt text empty in Docs; fall back to the section heading.
+  const heading = block.closest('.section')?.querySelector('h1, h2, h3')?.textContent.trim()
+    || 'DevHandler team';
+  images.forEach((image, index) => {
+    if (!image.alt.trim()) image.alt = `${heading}, photo ${index + 1}`;
+  });
   const photos = images.map((image) => {
     const url = new URL(image.src, window.location.href);
     return { src: url.pathname, alt: image.alt };

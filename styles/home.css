@@ -79,7 +79,7 @@
 .home-page .hero.home .hero-content > p {
   max-width: none;
   margin-top: var(--spacing-16);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: var(--type-body-md-font-size);
   line-height: var(--type-body-md-line-height);
   font-weight: var(--font-weight-regular);
@@ -228,7 +228,7 @@
 .home-page .hero.home .hero-stat-detail {
   grid-row: 3;
   margin-top: var(--spacing-8);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: var(--type-body-xs-font-size);
   line-height: var(--type-body-xs-line-height);
 }
