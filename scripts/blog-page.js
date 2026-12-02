@@ -14,7 +14,7 @@ function element(tag, text) {
 
 /** Anchor of the shared contact form section on blog pages. */
 const BLOG_FORM_ANCHOR = '#contact-us-form';
-const BLOG_CTA_TEXT = "We'd love to hear about your goals. Drop us a message today and make it real tomorrow";
+const BLOG_CTA_TEXT = 'Tell us about your AEM project. We reply within 24 hours.';
 
 /** Shared migration for the authored legacy CTA on listing and article pages. */
 export function prepareBlogCTA(main) {
@@ -43,10 +43,10 @@ export function prepareBlogCTA(main) {
   });
   main.querySelectorAll('.cta a[href]').forEach((link) => link.setAttribute('href', BLOG_FORM_ANCHOR));
   if (!main.querySelector('.cta')) {
-    const link = element('a', "Let's talk!");
+    const link = element('a', 'Contact us');
     link.href = BLOG_FORM_ANCHOR;
     const heading = document.createElement('h2');
-    heading.append('Ready to get started?', document.createElement('br'), 'Get in touch');
+    heading.append('Planning AEM work?', document.createElement('br'), 'Tell us about it');
     const strong = document.createElement('strong');
     strong.append(link);
     const action = document.createElement('p');

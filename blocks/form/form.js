@@ -178,7 +178,7 @@ function buildConsent() {
     'I accept the ',
     link('/privacy', 'Privacy Policy'),
     ' and ',
-    link('/privacy', 'Cookie Policy'),
+    link('/privacy#tracking-technologies-and-cookies', 'Cookie Policy'),
     '*',
   );
 
