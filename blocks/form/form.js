@@ -1,5 +1,5 @@
 const DEFAULT_THANK_YOU_HEADING = 'Thanks for reaching out!';
-const DEFAULT_THANK_YOU_MESSAGE = "We've received your message and will be in touch within 24 hours.";
+const DEFAULT_THANK_YOU_MESSAGE = 'We’ve received your message and will be in touch within 24 hours.';
 const DEFAULT_SUBMIT_LABEL = 'Submit';
 const DEFAULT_SCHEDULE_LABEL = 'Schedule a call';
 const ERROR_MESSAGE = 'Something went wrong. Please try again.';
@@ -66,7 +66,7 @@ function buildTitle(config) {
   title.className = 'form-title';
   const nodes = inlineNodesOf(config.title);
   if (nodes.length) title.append(...nodes);
-  else title.textContent = "Here's what happens after you...";
+  else title.textContent = 'Here’s what happens after you...';
   return title;
 }
 

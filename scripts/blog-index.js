@@ -32,7 +32,7 @@ function timestamp(value) {
   return Number.isFinite(parsed) && Math.abs(parsed) <= 8.64e15 ? parsed : 0;
 }
 
-/** Index titles are SEO titles; cards drop the site suffix. */
+/** Index titles are SEO titles; cards prefer the indexed H1 and drop the site suffix. */
 function cleanTitle(value) {
   return text(value).replace(/\s*[|\u2013\u2014-]\s*DevHandler\s*$/i, '');
 }
@@ -49,7 +49,7 @@ export function normalizeArticles(records, source, options = {}) {
     const root = prefix.replace(/\/$/, '');
     if (url.origin !== new URL(source).origin || !path.startsWith(`${root}/`)
       || [`${root}/index`, `${root}/search`].includes(path)
-      || !text(record.title) || seen.has(path)
+      || !text(record.heading || record.title) || seen.has(path)
       || (options.template && text(record.template) !== options.template)
       || /\bnoindex\b/i.test(text(record.robots))) return [];
     seen.add(path);
@@ -63,7 +63,8 @@ export function normalizeArticles(records, source, options = {}) {
     return [{
       path,
       href,
-      title: cleanTitle(record.title),
+      // `heading` (the article H1) needs an index property; until then the SEO title is used.
+      title: cleanTitle(record.heading || record.title),
       description: text(record.description),
       image: safeURL(record.image, source),
       category: categories[0] || uniqueTags[0] || '',

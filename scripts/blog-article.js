@@ -95,9 +95,11 @@ function articleMetadata(doc, main, byline) {
     || legacy?.[2] || '';
   const date = publicationDate(dateText);
   if (date) {
+    // en-GB abbreviates September as "Sept"; keep three letters like the blog cards.
     const time = element('time', new Intl.DateTimeFormat('en-GB', {
       day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-    }).format(date));
+    }).formatToParts(date)
+      .map((part) => (part.type === 'month' ? part.value.slice(0, 3) : part.value)).join(''));
     time.dateTime = date.toISOString().slice(0, 10);
     info.append(time);
     addPostingDates(doc, time.dateTime);
