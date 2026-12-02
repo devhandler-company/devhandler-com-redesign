@@ -318,6 +318,12 @@ function handleSubmit(form, endpoint, config) {
           page_path: window.location.pathname,
         });
       }
+      // ChatGPT Ads conversion; window.oaiq only exists after consent.
+      if (typeof window.oaiq === 'function') {
+        window.oaiq('measure', 'lead_created', { type: 'customer_action' }, {
+          event_id: `lead_${renderedAt}_${Math.random().toString(36).slice(2, 10)}`,
+        });
+      }
 
       showThankYou(form, config);
     } catch {

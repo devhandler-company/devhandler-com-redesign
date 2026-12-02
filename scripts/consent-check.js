@@ -66,7 +66,7 @@ async function apply(categories) {
     return;
   }
   // Withdrawn, rejected, or cookies left over from before this banner existed.
-  if (analyticsLoaded || /(^|;\s*)(_ga|_gid|_clck|_clsk)/.test(document.cookie)) {
+  if (analyticsLoaded || /(^|;\s*)(_ga|_gid|_clck|_clsk|__oppref|__obref)/.test(document.cookie)) {
     const { disableAnalytics } = await import('./consented.js');
     disableAnalytics();
   }

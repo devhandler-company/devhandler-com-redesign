@@ -17,7 +17,7 @@ const CATEGORIES = [
     id: 'analytics',
     title: 'Analytics',
     required: false,
-    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings). Off unless you allow it.',
+    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings), and to measure ChatGPT ads with the OpenAI pixel. Off unless you allow it.',
   },
 ];
 

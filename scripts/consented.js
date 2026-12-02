@@ -6,10 +6,12 @@ import { loadScript } from './aem.js';
 
 const GA_ID = 'G-MK7D7VGSZM';
 const CLARITY_ID = 'u8imgeq07o';
-const COOKIE_NAMES = [/^_ga/, /^_gid$/, /^_gat/, /^_clck$/, /^_clsk$/, /^CLID$/, /^ANONCHK$/, /^SM$/, /^MR$/];
+const OAI_PIXEL_ID = 'DTh6kSLSsfHCAwtXEEsuh7';
+const COOKIE_NAMES = [/^_ga/, /^_gid$/, /^_gat/, /^_clck$/, /^_clsk$/, /^CLID$/, /^ANONCHK$/, /^SM$/, /^MR$/, /^__oppref$/, /^__obref$/];
 
 let gaStarted = false;
 let clarityStarted = false;
+let oaiStarted = false;
 
 function startGoogleAnalytics() {
   window[`ga-disable-${GA_ID}`] = false;
@@ -45,9 +47,36 @@ function startClarity() {
   });
 }
 
+/** ChatGPT Ads pixel queue stub. Calls made before the SDK loads replay from window.oaiq.q. */
+function ensureOaiQueue() {
+  if (window.oaiq) return;
+  const q = function oaiq() {
+    // the SDK's queue needs the arguments object
+    // eslint-disable-next-line prefer-rest-params
+    q.q.push(arguments);
+  };
+  q.q = [];
+  window.oaiq = q;
+}
+
+/** ChatGPT Ads (OpenAI) measurement pixel. Conversions are sent from blocks via window.oaiq. */
+function startOpenAIPixel() {
+  ensureOaiQueue();
+  window.oaiq('consent', true);
+  if (oaiStarted) return;
+  oaiStarted = true;
+  const debug = !/(^|\.)devhandler\.com$/.test(window.location.hostname);
+  window.oaiq('init', { pixelId: OAI_PIXEL_ID, debug });
+  window.oaiq('measure', 'page_viewed', { type: 'contents' });
+  loadScript('https://bzrcdn.openai.com/sdk/oaiq.min.js').catch(() => {
+    oaiStarted = false;
+  });
+}
+
 export function enableAnalytics() {
   startGoogleAnalytics();
   startClarity();
+  startOpenAIPixel();
 }
 
 function clearCookies() {
@@ -68,5 +97,7 @@ export function disableAnalytics() {
   window[`ga-disable-${GA_ID}`] = true;
   if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
   if (window.clarity) window.clarity('consentv2', CLARITY_DENIED);
+  // Also removes the pixel's __oppref and __obref cookies.
+  if (window.oaiq) window.oaiq('consent', false);
   clearCookies();
 }
