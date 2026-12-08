@@ -3,6 +3,7 @@
  * or to clean up after a rejection or withdrawal. Add new tools here, never in head.html.
  */
 import { loadScript } from './aem.js';
+import startAnalyticsEvents from './analytics-events.js';
 
 const GA_ID = 'G-MK7D7VGSZM';
 const CLARITY_ID = 'u8imgeq07o';
@@ -20,6 +21,7 @@ function startGoogleAnalytics() {
   gaStarted = true;
   window.gtag('js', new Date());
   window.gtag('config', GA_ID);
+  startAnalyticsEvents();
   loadScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`).catch(() => {
     gaStarted = false;
   });
