@@ -26,3 +26,12 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - A PR without a `{branch}--{repo}--{owner}.aem.page/{path}` link is rejected.
 - All committed files are served. Use `.hlxignore`.
 - Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (24 skills, incl. `docs-search`).
+
+## Content authoring
+- Content is native Google Docs/Sheets in the site's Drive root; code never creates pages. Doc name → URL slug.
+- Contracts: `docs/blog-articles.md` (blog), `styles/*.md` (page templates), `blocks/*/README.md` (block tables).
+- New page = copy an existing page of the same template. Native headings and tables only; no Markdown typed into Docs.
+- Never invent claims, metrics, quotes, authors or dates; they come from the requester or approved content.
+- Preview/publish: `.claude/skills/aem-preview-publish`. Publish only explicitly named paths; never `/drafts`, `/tools` or test pages.
+- Shared docs (`nav`, `footer`, `fragments/contact-form`, `metadata`, `redirects`, `authors`) affect every page: confirm before publishing.
+- The Claude Project "DevHandler Website" mirrors these docs; re-sync it when they change.

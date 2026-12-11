@@ -354,6 +354,38 @@ function decorateFigures(article) {
   });
 }
 
+/** Video share links (Loom, YouTube) authored alone in a paragraph become inline players. */
+function videoEmbedURL(href) {
+  let url;
+  try { url = new URL(href); } catch { return ''; }
+  const host = url.hostname.replace(/^www\./, '');
+  const loom = host === 'loom.com' && url.pathname.match(/^\/(?:share|embed)\/([a-f0-9]{16,})/i);
+  if (loom) return `https://www.loom.com/embed/${loom[1]}`;
+  const youtube = (host === 'youtu.be' && url.pathname.slice(1))
+    || (['youtube.com', 'm.youtube.com'].includes(host) && url.searchParams.get('v'));
+  if (youtube && /^[\w-]{6,20}$/.test(youtube)) return `https://www.youtube-nocookie.com/embed/${youtube}`;
+  return '';
+}
+
+function decorateVideoEmbeds(article) {
+  article.querySelectorAll('.default-content-wrapper > p').forEach((paragraph) => {
+    const links = paragraph.querySelectorAll('a');
+    if (links.length !== 1 || paragraph.textContent.trim() !== links[0].textContent.trim()) return;
+    const src = videoEmbedURL(links[0].href);
+    if (!src) return;
+    const figure = element('figure', '', 'blog-article-video');
+    const frame = element('iframe');
+    frame.src = src;
+    frame.title = `Video: ${document.querySelector('main h1')?.textContent.trim() || 'article demo'}`;
+    frame.loading = 'lazy';
+    frame.allow = 'fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    figure.append(frame);
+    paragraph.replaceWith(figure);
+  });
+}
+
 /** Older documents author bullets as dash-prefixed paragraphs instead of native lists. */
 function decorateLegacyLists(article) {
   article.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
@@ -443,6 +475,7 @@ export function decorateBlogArticle(doc) {
   sections[0].before(layout);
   article.append(...sections);
   decorateFigures(article);
+  decorateVideoEmbeds(article);
   decorateLegacyLists(article);
   article.querySelectorAll('.table-wrapper').forEach((wrapper) => {
     wrapper.tabIndex = 0;
