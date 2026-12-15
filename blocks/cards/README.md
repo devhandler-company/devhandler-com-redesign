@@ -93,6 +93,14 @@ Heading 1 without skipping a level. Insight and Case card titles remain Heading 
 
 The Figma card contains two images: the main article image in Cell 1 and the author portrait in Cell 5. The decorator tolerates either image being omitted, but both are required for a design-complete card. The card is stacked on mobile and becomes the Figma 50/50 media-and-content layout on desktop.
 
+`Cards (featured, latest)` fills the card from the newest article in the blog
+query index instead of authored rows. Title is the article H1 (`heading`), with
+the SEO title as fallback; image and summary come from the index. The author name
+comes from the article's `Author` metadata; role and portrait come from the
+`/authors` sheet (`name`, `title`, `image`), the same source as the article page.
+Article `Author Title` / `Author Image` metadata are used only when the author is
+not in the sheet. Authored rows remain the fallback if the index fails.
+
 ## Model variant
 
 Name the block `Cards (model)`. Every content row represents one engagement model.

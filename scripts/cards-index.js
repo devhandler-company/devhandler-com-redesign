@@ -1,6 +1,6 @@
 import { buildBlock } from './aem.js';
 import {
-  loadIndex, matchingArticles, normalizeArticles, parseTags, safeURL, sortArticles,
+  findAuthor, loadIndex, matchingArticles, normalizeArticles, parseTags, safeURL, sortArticles,
 } from './blog-index.js';
 
 const DEFAULT_SOURCE = '/blog/query-index.json';
@@ -338,15 +338,22 @@ export async function decorateLatestFeatured(block, createCard) {
         .filter(Boolean).map((text) => node('p', text));
       const link = node('a', article.title);
       link.href = article.path;
-      const authorImage = node('img');
-      const portrait = node('p');
-      portrait.append(authorImage);
-      authorImage.src = article.authorImage || details.authorImage || DEFAULT_AUTHOR.image;
-      authorImage.alt = '';
-      // Index fields first, then the article's own metadata, then the company default.
+      // Name: index, then the article's metadata, then the company default.
+      // Role and portrait: authors sheet first, as on the article page itself.
       const authorName = article.author || details.author || DEFAULT_AUTHOR.name;
-      const authorTitle = article.author ? article.authorTitle
-        : details.authorTitle || (authorName === DEFAULT_AUTHOR.name ? DEFAULT_AUTHOR.title : '');
+      const known = await findAuthor(authorName);
+      const isDefault = authorName === DEFAULT_AUTHOR.name;
+      const portrait = node('p');
+      const portraitSrc = safeURL(known?.image, document.baseURI) || article.authorImage
+        || details.authorImage || (isDefault ? DEFAULT_AUTHOR.image : '');
+      if (portraitSrc) {
+        const authorImage = node('img');
+        authorImage.src = portraitSrc;
+        authorImage.alt = '';
+        portrait.append(authorImage);
+      }
+      const ownTitle = article.author ? article.authorTitle : details.authorTitle;
+      const authorTitle = known?.title || ownTitle || (isDefault ? DEFAULT_AUTHOR.title : '');
       const authorText = node('p', [authorName, authorTitle].filter(Boolean).join(' · '));
       const cta = node('a', 'article');
       cta.href = article.path;

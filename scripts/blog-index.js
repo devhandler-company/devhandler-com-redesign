@@ -129,3 +129,26 @@ export async function loadIndex(source, fetcher = fetch) {
   }
   return records;
 }
+
+let authorsRequest;
+
+/** Authors sheet (name, title, image) is the source of truth for author role and portrait. */
+export function loadAuthors(fetcher = fetch) {
+  if (!authorsRequest) {
+    const base = window.hlx?.codeBasePath || '';
+    authorsRequest = fetcher(`${base}/authors.json`)
+      .then((response) => (response.ok ? response.json() : { data: [] }))
+      .then((json) => (Array.isArray(json.data) ? json.data : []))
+      .catch(() => []);
+  }
+  return authorsRequest;
+}
+
+const authorKey = (name) => text(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Finds an author row by name, ignoring case, spacing and punctuation. */
+export async function findAuthor(name) {
+  const key = authorKey(name);
+  if (!key) return undefined;
+  return (await loadAuthors()).find((row) => authorKey(row.name) === key);
+}

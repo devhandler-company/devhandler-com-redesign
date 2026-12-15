@@ -1,6 +1,8 @@
 import { buildBlock, toClassName } from './aem.js';
 import { prepareBlogCTA } from './blog-page.js';
-import { loadIndex, normalizeArticles, parseTags } from './blog-index.js';
+import {
+  findAuthor, loadIndex, normalizeArticles, parseTags,
+} from './blog-index.js';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -131,24 +133,6 @@ export function isBlogArticle(doc) {
     || main.querySelector('.hero.blog.article')
     || (/^\/blog\/.+/.test(window.location.pathname)
       && main.querySelector('.blog-hero, h1'))));
-}
-
-let authorsRequest;
-
-/** Authors sheet (name, title, image) is the source of truth for role and portrait. */
-function loadAuthors() {
-  if (!authorsRequest) {
-    authorsRequest = fetch(`${window.hlx.codeBasePath}/authors.json`)
-      .then((response) => (response.ok ? response.json() : { data: [] }))
-      .then((json) => json.data || [])
-      .catch(() => []);
-  }
-  return authorsRequest;
-}
-
-async function findAuthor(name) {
-  const key = toClassName(name);
-  return (await loadAuthors()).find((row) => toClassName(row.name || '') === key);
 }
 
 function authorPortrait(avatar, src) {
