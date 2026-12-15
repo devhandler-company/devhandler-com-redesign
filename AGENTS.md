@@ -24,6 +24,7 @@ Edge Delivery Services. Read a block first. Omissions are in the repo or known.
 - `npx -y @adobe/aem-cli up`: local code, previewed content.
 - Merging `main` ships code; content publishes separately.
 - A PR without a `{branch}--{repo}--{owner}.aem.page/{path}` link is rejected.
+- Branch names become a DNS label `{branch}--devhandler-com-redesign--devhandler-company` (max 63 chars, see aem.live/docs/network-profile), so a branch is at most 18 chars: lowercase `a-z`, `0-9` and single hyphens only. No `/`, `_`, `.`, uppercase, `--`, or leading/trailing hyphen. One branch per feature or fix (aem.live/docs/staging). Good: `footer-tb-badge`, `fix-hero-cta`. Bad: `feature/footer-badge`, `Footer_Badge`, `techbehemoths-footer-badge`.
 - All committed files are served. Use `.hlxignore`.
 - Skills: `/plugin marketplace add adobe/skills`, then `aem-edge-delivery-services` (24 skills, incl. `docs-search`).
 

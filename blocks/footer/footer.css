@@ -157,6 +157,28 @@
   font-size: var(--type-body-xs-font-size);
 }
 
+.footer .footer-badges ul {
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.footer .footer-badges a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer .footer-badges a:hover {
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+.footer .footer-badges .footer-badge img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
 .footer .footer-social a:hover .icon {
   background: var(--accent-mint);
 }
@@ -212,6 +234,18 @@
   .footer .footer-legal {
     grid-column: 3;
     grid-row: 2;
+  }
+
+  /* Badges share the bottom row: copyright, badges, legal. */
+  .footer .footer-content:has(.footer-badges) .footer-copyright {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .footer .footer-badges {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
   }
 
   .footer .footer-legal ul {

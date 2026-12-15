@@ -1,6 +1,14 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+// Badge providers whose verification needs exact markup that Google Docs cannot author.
+const BADGE_PROVIDERS = [{
+  host: 'techbehemoths.com',
+  image: 'https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg',
+  alt: 'TechBehemoths Verification',
+  attribute: 'data-techbehemoths-verification',
+}];
+
 function validLink(link) {
   const href = link.getAttribute('href')?.trim();
   if (!href || (/^https?:/i.test(href) && !/^https?:\/\/[^/\s?#]/i.test(href))) return false;
@@ -46,7 +54,7 @@ export default async function decorate(block) {
   footer.querySelectorAll(':scope > .section').forEach((section) => {
     const heading = section.querySelector('.default-content-wrapper > h2');
     const name = heading?.textContent.trim().toLowerCase();
-    const roles = ['brand', 'social', 'contacts', 'legal'];
+    const roles = ['brand', 'social', 'contacts', 'badges', 'legal'];
     if (roles.includes(name)) {
       section.classList.add(`footer-${name}`);
       heading.remove();
@@ -64,12 +72,36 @@ export default async function decorate(block) {
   });
 
   // Use ordinary content in the fragment, not a nested Footer block.
-  footer.querySelectorAll('.footer-social, .footer-legal').forEach((section) => {
+  const navLabels = { social: 'Social media', badges: 'Verification badges', legal: 'Legal' };
+  footer.querySelectorAll('.footer-social, .footer-badges, .footer-legal').forEach((section) => {
     const nav = document.createElement('nav');
-    nav.setAttribute('aria-label', section.classList.contains('footer-social')
-      ? 'Social media' : 'Legal');
+    const role = Object.keys(navLabels).find((name) => section.classList.contains(`footer-${name}`));
+    nav.setAttribute('aria-label', navLabels[role]);
     nav.append(...section.childNodes);
     section.append(nav);
+  });
+
+  // Known providers get their official image and verification attribute.
+  footer.querySelectorAll('.footer-badges a').forEach((link) => {
+    let host;
+    try {
+      host = new URL(link.href).hostname.replace(/^www\./, '');
+    } catch {
+      return;
+    }
+    const provider = BADGE_PROVIDERS.find((item) => host === item.host);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.classList.add('footer-badge');
+    if (!provider) return;
+    link.setAttribute(provider.attribute, '');
+    if (!link.querySelector('img')) {
+      const image = document.createElement('img');
+      image.src = provider.image;
+      image.alt = link.textContent.trim() || provider.alt;
+      image.loading = 'lazy';
+      link.replaceChildren(image);
+    }
   });
 
   footer.querySelectorAll('.footer-social li').forEach((item) => {
@@ -132,7 +164,9 @@ export default async function decorate(block) {
 
   footer.querySelectorAll('a').forEach((link) => {
     link.classList.remove('button', 'primary', 'secondary');
-    if (link.target === '_blank') link.relList.add('noopener', 'noreferrer');
+    if (link.target === '_blank' && !link.classList.contains('footer-badge')) {
+      link.relList.add('noopener', 'noreferrer');
+    }
   });
   footer.querySelectorAll('.icon img').forEach((image) => {
     image.alt = '';
