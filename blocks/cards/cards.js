@@ -242,7 +242,16 @@ function createServiceCard(row) {
   const heading = document.createElement('div');
   heading.className = 'cards-service-heading';
   appendText(heading, 'cards-service-index', index, 'span');
-  appendText(heading, 'cards-title', title, 'h3');
+  const titleElement = appendText(heading, 'cards-title', title, 'h3');
+  const titleSource = findTextLink(cells[1]);
+  let titleLink = null;
+  if (titleSource) {
+    titleLink = titleSource.cloneNode(false);
+    titleLink.className = 'cards-title-link';
+    titleLink.textContent = title;
+    if (titleLink.target === '_blank') titleLink.relList.add('noopener', 'noreferrer');
+    titleElement.replaceChildren(titleLink);
+  }
   article.append(heading);
 
   appendText(article, 'cards-service-description', textParts(cells[2]).join(' '));
@@ -257,6 +266,13 @@ function createServiceCard(row) {
   }
 
   appendLink(article, cells[4], 'cards-service-link');
+
+  // One link stretches over the whole card: the linked title if authored, else the CTA.
+  const stretched = titleLink || article.querySelector('a.cards-service-link');
+  if (stretched) {
+    stretched.classList.add('cards-stretched-link');
+    article.classList.add('cards-card-linked');
+  }
 
   return item;
 }

@@ -24,7 +24,9 @@ Name the block `Cards (service)`. Every content row represents one service card.
 | --- | --- | --- | --- | --- |
 | Card number | Service title | Service description | Relevance label followed by relevance body | Required CTA link |
 
-The service title remains plain text. The CTA retains its authored destination and receives the arrow treatment from the component.
+The CTA retains its authored destination and receives the arrow treatment from the component.
+
+A linked card is clickable over its whole area, with the card hover state and a pointer cursor. The link comes from the service title (link the title text in Cell 2) or, without one, from the Cell 5 CTA. Linking the title keeps the layout unchanged, so use it where the design shows no CTA (Home). The card stays a single keyboard target with the focus ring around the card. A card with neither link stays static.
 
 Use `Cards (service, light-panel)` for the Services-page variation whose “Relevant when” panel has the light surface shown in Figma. `Cards (service)` retains the darker mint-tinted panel from the base component.
 

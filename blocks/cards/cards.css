@@ -221,15 +221,15 @@
   line-height: var(--type-meta-xs-line-height);
 }
 
-.cards:is(.case, .insight, .featured) .cards-title-link:any-link {
+.cards:is(.case, .service, .insight, .featured) .cards-title-link:any-link {
   color: inherit;
   text-decoration: none;
 }
 
-.cards:is(.case, .insight, .featured) .cards-title-link:hover,
-.cards:is(.case, .insight, .featured) .cards-title-link:focus-visible,
-.cards:is(.case, .insight, .featured) .cards-card:hover .cards-title-link,
-.cards:is(.case, .insight, .featured) .cards-card:focus-within .cards-title-link {
+.cards:is(.case, .service, .insight, .featured) .cards-title-link:hover,
+.cards:is(.case, .service, .insight, .featured) .cards-title-link:focus-visible,
+.cards:is(.case, .service, .insight, .featured) .cards-card:hover .cards-title-link,
+.cards:is(.case, .service, .insight, .featured) .cards-card:focus-within .cards-title-link {
   color: var(--action-primary);
   text-decoration: none;
 }
@@ -373,6 +373,24 @@
 .cards.service .cards-card:focus-within .cards-service-link {
   color: var(--action-primary);
   text-decoration: none;
+}
+
+/* A linked service card is one click target: the stretched link covers the card. */
+.cards.service .cards-stretched-link::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  cursor: pointer;
+  content: '';
+}
+
+.cards.service .cards-card-linked:has(.cards-stretched-link:focus-visible) {
+  outline: var(--size-border-strong) solid var(--focus-ring);
+  outline-offset: var(--spacing-4);
+}
+
+.cards.service .cards-card .cards-stretched-link:focus-visible {
+  outline: none;
 }
 
 .cards:is(.insight, .featured) .cards-media {
