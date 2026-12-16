@@ -58,19 +58,25 @@ export default function field(canvas) {
 
   let scale = Math.min(window.devicePixelRatio, 1.25) * (window.innerWidth < 700 ? 0.6 : 0.8);
   const resize = () => {
+    // a hidden or not yet laid out hero has no size: keep the last buffer instead of a 1px one
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
     canvas.width = Math.ceil(canvas.clientWidth * scale);
     canvas.height = Math.ceil(canvas.clientHeight * scale);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(res, canvas.width, canvas.height);
+    // resizing clears the canvas: repaint, so a stopped field keeps its still
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   resize();
-  window.addEventListener('resize', resize, { passive: true });
+  // the hero changes height without a window resize (fonts, images), so watch the canvas itself
+  new ResizeObserver(resize).observe(canvas);
 
   const pointer = {
     x: 0.75, y: 0.6, tx: 0.75, ty: 0.6,
   };
   window.addEventListener('pointermove', (e) => {
     const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
     pointer.tx = (e.clientX - box.left) / box.width;
     pointer.ty = 1 - (e.clientY - box.top) / box.height;
   }, { passive: true });
@@ -85,23 +91,29 @@ export default function field(canvas) {
     raf = visible && !document.hidden ? requestAnimationFrame(draw) : 0;
     const spent = now - last;
     if (spent < 30) return; // about 30 frames a second is enough for slow contours
+    // the first frame after a pause (start, hidden tab, hero scrolled away) is not a slow frame
+    const resumed = last === 0;
     last = now;
     pointer.x += (pointer.tx - pointer.x) * 0.06;
     pointer.y += (pointer.ty - pointer.y) * 0.06;
     gl.uniform2f(mouse, pointer.x, pointer.y);
     gl.uniform1f(time, (now - begin) / 1000);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (spent > 70) slow += 1;
-    if (slow === 6) {
-      scale *= 0.6;
-      resize();
-    }
-    if (slow > 30) {
-      cancelAnimationFrame(raf);
-      raf = -1; // too slow: keep the last frame, it is a fine still
+    if (spent > 70 && !resumed) {
+      slow += 1;
+      if (slow === 6) {
+        // once: one step down in resolution (inside this branch, so it cannot repeat every frame)
+        scale *= 0.6;
+        resize();
+      }
+      if (slow > 30) {
+        cancelAnimationFrame(raf);
+        raf = -1; // too slow: keep the last frame, it is a fine still
+      }
     }
   };
   const wake = () => {
+    last = 0;
     if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw);
   };
   new IntersectionObserver(([entry]) => {
