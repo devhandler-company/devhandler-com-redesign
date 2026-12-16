@@ -31,6 +31,13 @@ with the last card peeking before card one, so four authored cards appear as
 mouse drag, touch, wheel/trackpad scrolling, and left/right arrow keys when
 focused.
 
+The looped carousel drifts slowly and continuously from right to left
+(`autoScrollSpeed`, 24px per second by default). The drift pauses while a mouse
+hovers the carousel or it has keyboard focus, stops while it is off screen, and
+waits `autoScrollResumeDelay` (4s) after a drag, swipe, wheel, click or key
+press before resuming. It is off when the visitor prefers reduced motion and in
+the `contained` variant.
+
 Clicking a card advances the carousel by one review, including at the loop
 boundary. Each card also has a keyboard-accessible next-review button (Enter or
 Space). Dragging does not trigger a click. A block with only one review has no

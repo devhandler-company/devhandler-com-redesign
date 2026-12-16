@@ -82,7 +82,8 @@
   user-select: none;
 }
 
-.reviews.is-looped:not(.has-interacted) .reviews-track {
+.reviews.is-looped:not(.has-interacted) .reviews-track,
+.reviews.is-looped.is-autoscroll .reviews-track {
   scroll-snap-type: none;
 }
 

@@ -12,6 +12,10 @@ export const REVIEWS_CAROUSEL_CONFIG = {
   compactFullCards: 1,
   minimumWideEdgeRatio: 0.5,
   dragThreshold: 2,
+  // Continuous right-to-left drift, in CSS pixels per second.
+  autoScrollSpeed: 24,
+  // Pause after a drag, swipe, wheel, click or key press before drifting again.
+  autoScrollResumeDelay: 4000,
 };
 
 function applyCarouselConfig(block) {
@@ -281,9 +285,82 @@ function enableDrag(track, loop) {
     updateLayoutMode(block);
     requestAnimationFrame(() => {
       loop?.measure();
-      if (!block.classList.contains('has-interacted')) loop?.setInitialPosition();
+      if (!block.classList.contains('has-interacted')
+        && !block.classList.contains('has-autoscrolled')) loop?.setInitialPosition();
     });
   }).observe(track);
+}
+
+function enableAutoScroll(block, track, loop) {
+  if (!loop) return;
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const config = REVIEWS_CAROUSEL_CONFIG;
+  let frame;
+  let lastTime;
+  let position = track.scrollLeft;
+  let hovered = false;
+  let focused = false;
+  let visible = false;
+  let resumeAt = 0;
+
+  const isActive = () => !motionQuery.matches && visible && !hovered && !focused
+    && !document.hidden && !track.classList.contains('is-dragging');
+
+  const step = (time) => {
+    frame = requestAnimationFrame(step);
+    const elapsed = lastTime === undefined ? 0 : Math.min(time - lastTime, 100);
+    lastTime = time;
+    block.classList.toggle('is-autoscrolling', isActive());
+    if (!isActive() || time < resumeAt) return;
+    // Re-sync when the user or the loop moved the track since the last frame.
+    if (Math.abs(track.scrollLeft - position) > 2) position = track.scrollLeft;
+    position += (config.autoScrollSpeed * elapsed) / 1000;
+    track.scrollLeft = position;
+    position += loop.normalize();
+    block.classList.add('has-autoscrolled');
+  };
+
+  const start = () => {
+    if (frame || motionQuery.matches) return;
+    lastTime = undefined;
+    position = track.scrollLeft;
+    frame = requestAnimationFrame(step);
+  };
+
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = undefined;
+    block.classList.remove('is-autoscrolling');
+  };
+
+  const sync = () => (visible && !motionQuery.matches ? start() : stop());
+  const pauseForInteraction = () => {
+    resumeAt = performance.now() + config.autoScrollResumeDelay;
+  };
+
+  block.classList.toggle('is-autoscroll', !motionQuery.matches);
+  motionQuery.addEventListener('change', () => {
+    block.classList.toggle('is-autoscroll', !motionQuery.matches);
+    sync();
+  });
+
+  track.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') hovered = true;
+  });
+  track.addEventListener('pointerleave', () => { hovered = false; });
+  track.addEventListener('focusin', () => { focused = true; });
+  track.addEventListener('focusout', (event) => {
+    if (!track.contains(event.relatedTarget)) focused = false;
+  });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click'].forEach((type) => {
+    track.addEventListener(type, pauseForInteraction, { passive: true });
+  });
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(block);
+  document.addEventListener('visibilitychange', () => { lastTime = undefined; });
 }
 
 export default function decorate(block) {
@@ -325,5 +402,8 @@ export default function decorate(block) {
   }
   const loop = createLoop(track, cards);
   enableDrag(track, loop);
-  requestAnimationFrame(() => loop?.setInitialPosition());
+  requestAnimationFrame(() => {
+    loop?.setInitialPosition();
+    enableAutoScroll(block, track, loop);
+  });
 }
