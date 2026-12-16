@@ -16,6 +16,11 @@ For the working Services Root mockup, `Cards (case, placeholder-media)` reserves
 an empty image area when the first cell is blank. No placeholder file is loaded.
 An unlinked title in Cell 3 remains a heading until the real case URL is supplied.
 
+When the title is linked, the whole case card is clickable (image, tags, statistics),
+with the card hover state and a pointer cursor. It stays a single keyboard target
+with the focus ring around the card. `featured-case` keeps its own title and CTA
+links and is not affected.
+
 ## Service variant
 
 Name the block `Cards (service)`. Every content row represents one service card.

@@ -466,8 +466,8 @@
   align-items: stretch;
 }
 
-/* One native article link covers the card without adding another tab stop. */
-.cards.insight .cards-title-link::after {
+/* One native title link covers the card without adding another tab stop (insight, case). */
+.cards:is(.insight, .case:not(.featured-case)) .cards-title-link::after {
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -1055,7 +1055,7 @@
   }
 }
 
-.cards.insight .cards-card:has(.cards-title-link:focus-visible) {
+.cards:is(.insight, .case:not(.featured-case)) .cards-card:has(.cards-title-link:focus-visible) {
   outline: var(--size-border-strong) solid var(--focus-ring);
   outline-offset: var(--spacing-4);
 }
@@ -1068,7 +1068,7 @@
   background: var(--bg-surface-2);
 }
 
-.cards.insight .cards-card .cards-title-link:focus-visible {
+.cards:is(.insight, .case:not(.featured-case)) .cards-card .cards-title-link:focus-visible {
   outline: none;
 }
 
