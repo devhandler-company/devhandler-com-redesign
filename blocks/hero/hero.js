@@ -23,7 +23,7 @@ const CLUTCH_WIDGET = {
 const CLUTCH_WIDGET_WIDTH = 190;
 
 /**
- * Overlays the live Clutch badge on the authored Clutch Trust card once the page has loaded.
+ * Overlays the live Clutch badge on an authored Clutch Trust card once the page has loaded.
  * The authored logo, title and rating stay in the DOM and remain visible until the widget's
  * iframe has loaded, so a blocked or failed third-party script leaves the static card intact.
  */
@@ -36,6 +36,7 @@ function decorateClutchWidget(item) {
   const fit = () => {
     const { paddingLeft, paddingRight } = getComputedStyle(item);
     const room = item.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    widget.style.setProperty('--hero-trust-widget-left', paddingLeft);
     widget.style.setProperty('--hero-trust-widget-scale', Math.min(1, room / CLUTCH_WIDGET_WIDTH).toFixed(3));
   };
 
@@ -387,7 +388,6 @@ export default function decorate(block) {
           // The adjacent authored title supplies the accessible name of this logo.
           item.prepend(createOptimizedPicture(`/blocks/hero/${logo}`, '', false, [{ width: '120' }]));
         }
-        if (title === 'clutch') decorateClutchWidget(item);
         item.querySelectorAll(':scope > p').forEach((paragraph) => {
           if (paragraph.querySelector('img') && !paragraph.textContent.trim()) {
             paragraph.classList.add('hero-trust-image');
@@ -398,6 +398,13 @@ export default function decorate(block) {
     }
     block.append(proof);
   } else if (trust.hasChildNodes()) block.append(trust);
+  // Every hero variant (Home proof, About badges) gets the live Clutch badge on its Clutch card,
+  // whether the card is identified by a bold Clutch title or only by the Clutch logo.
+  trust.querySelectorAll(':scope > li').forEach((item) => {
+    const clutch = cellText(item.querySelector('strong')).toLowerCase() === 'clutch'
+      || [...item.querySelectorAll('img')].some((img) => /clutch/i.test(img.getAttribute('src') || ''));
+    if (clutch) decorateClutchWidget(item);
+  });
   // Do not make EDS wait for the decorative background before loading fonts/header.
   if (backgroundImage) block.append(background);
   // the live contour field draws here once scripts/delayed.js has loaded

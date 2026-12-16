@@ -47,8 +47,10 @@ Put an optional custom logo in its own paragraph, with appropriate alt text.
 Native Docs picture wrappers and optional image links remain supported; a
 linked image needs meaningful alt text so its destination has an accessible name.
 
-The Clutch Trust card also loads the official Clutch review badge (widget type 2,
-dark variant, company 2366887) after the page has loaded. The badge overlays the
+Any hero Trust card for Clutch (Home and About) also loads the official Clutch
+review badge (widget type 2, dark variant, company 2366887) after the page has
+loaded. A card counts as Clutch when its bold title is **Clutch** or its logo
+path contains `clutch` (About uses `/blocks/hero/badge-clutch.webp` without a title). The badge overlays the
 card only once its iframe has loaded; until then, or if the script is blocked,
 the authored logo, **Clutch** title and rating remain visible. The rating and
 review count inside the badge come from Clutch, not from the Doc.
