@@ -47,6 +47,12 @@ Put an optional custom logo in its own paragraph, with appropriate alt text.
 Native Docs picture wrappers and optional image links remain supported; a
 linked image needs meaningful alt text so its destination has an accessible name.
 
+The Clutch Trust card also loads the official Clutch review badge (widget type 2,
+dark variant, company 2366887) after the page has loaded. The badge overlays the
+card only once its iframe has loaded; until then, or if the script is blocked,
+the authored logo, **Clutch** title and rating remain visible. The rating and
+review count inside the badge come from Clutch, not from the Doc.
+
 Desktop uses three metrics across a bordered panel and a badge column on the
 right. Mobile stacks the metrics, then places badges in two columns. The
 mobile panel intentionally retains the desktop dark surface and readable

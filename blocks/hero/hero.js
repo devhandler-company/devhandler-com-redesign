@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, loadScript } from '../../scripts/aem.js';
 
 /** Native Docs paragraphs and soft breaks must separate words in plain-text cells. */
 function cellText(cell) {
@@ -7,6 +7,55 @@ function cellText(cell) {
   copy.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
   copy.querySelectorAll('p').forEach((paragraph) => paragraph.after(' '));
   return copy.textContent.trim().replace(/\s+/g, ' ');
+}
+
+/* Official Clutch review badge ("widget type 2"), dark variant for the dark hero card. */
+const CLUTCH_WIDGET = {
+  url: 'https://widget.clutch.co',
+  widgetType: '2',
+  height: '45',
+  nofollow: 'false',
+  expandifr: 'true',
+  scale: '100',
+  darkbg: '1',
+  clutchcompanyId: '2366887',
+};
+const CLUTCH_WIDGET_WIDTH = 190;
+
+/**
+ * Overlays the live Clutch badge on the authored Clutch Trust card once the page has loaded.
+ * The authored logo, title and rating stay in the DOM and remain visible until the widget's
+ * iframe has loaded, so a blocked or failed third-party script leaves the static card intact.
+ */
+function decorateClutchWidget(item) {
+  const widget = document.createElement('div');
+  widget.className = 'clutch-widget hero-trust-widget';
+  Object.entries(CLUTCH_WIDGET).forEach(([key, value]) => { widget.dataset[key] = value; });
+  item.append(widget);
+
+  const fit = () => {
+    const { paddingLeft, paddingRight } = getComputedStyle(item);
+    const room = item.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    widget.style.setProperty('--hero-trust-widget-scale', Math.min(1, room / CLUTCH_WIDGET_WIDTH).toFixed(3));
+  };
+
+  const start = () => loadScript('https://widget.clutch.co/static/js/widget.js').then(() => {
+    window.CLUTCHCO?.Init?.();
+    const frame = widget.querySelector('iframe');
+    if (!frame) return;
+    // widget.js keeps rewriting the iframe title with resize messages; give it a stable name.
+    frame.setAttribute('aria-label', 'DevHandler reviews on Clutch');
+    frame.addEventListener('load', () => {
+      fit();
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(item);
+      item.classList.add('hero-trust-live');
+    }, { once: true });
+  }).catch(() => widget.remove());
+
+  // Keep the third-party script off the critical path, like the contour field.
+  const idle = () => (window.requestIdleCallback || window.setTimeout)(start, { timeout: 3000 });
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
 }
 
 const VIDEO_TYPES = { webm: 'video/webm', mp4: 'video/mp4' };
@@ -338,6 +387,7 @@ export default function decorate(block) {
           // The adjacent authored title supplies the accessible name of this logo.
           item.prepend(createOptimizedPicture(`/blocks/hero/${logo}`, '', false, [{ width: '120' }]));
         }
+        if (title === 'clutch') decorateClutchWidget(item);
         item.querySelectorAll(':scope > p').forEach((paragraph) => {
           if (paragraph.querySelector('img') && !paragraph.textContent.trim()) {
             paragraph.classList.add('hero-trust-image');
