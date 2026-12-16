@@ -3,7 +3,7 @@
 
 .services-page main > .section {
   margin: 0;
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .services-page main > .section:empty {
@@ -21,7 +21,7 @@
 }
 
 .services-page main > .section.stats-container {
-  padding: 0 0 var(--spacing-32);
+  padding: 0 0 var(--section-spacing);
 }
 
 .services-page main > .section > .stats-wrapper {
@@ -37,7 +37,7 @@
 }
 
 .services-page main > .section.services-clients {
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .services-page main > .section.services-clients > .client-logos-wrapper {
@@ -46,12 +46,12 @@
 }
 
 .services-page main > .section.services-form {
-  padding-top: var(--spacing-64);
+  padding-top: var(--section-spacing);
 }
 
 @media (width >= 900px) {
   .services-page main > .section {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .services-page main > .section.hero-container {
@@ -59,7 +59,7 @@
   }
 
   .services-page main > .section.stats-container {
-    padding: 0 0 var(--spacing-48);
+    padding: 0 0 var(--section-spacing);
   }
 
   .services-page main > .section.services-catalog {
@@ -71,15 +71,15 @@
   }
 
   .services-page main > .section.services-clients {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .services-page main > .section.services-form {
-    padding-top: var(--spacing-80);
-    padding-bottom: var(--spacing-40);
+    padding-top: var(--section-spacing);
+    padding-bottom: var(--section-spacing);
   }
 
   .services-page main > .section.services-cta {
-    padding-top: var(--spacing-40);
+    padding-top: var(--section-spacing);
   }
 }

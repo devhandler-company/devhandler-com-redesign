@@ -46,6 +46,10 @@
   --page-title-line-height: 1.125;
   --page-section-line-height: 1.25;
 
+  /* vertical padding at the top and bottom of every page section;
+     two adjacent sections are 2x this apart (64px mobile, 96px desktop) */
+  --section-spacing: var(--spacing-32);
+
   /* nav height */
   --nav-height: 76px;
 }
@@ -53,6 +57,7 @@
 @media (width >= 900px) {
   :root {
     --nav-height: 80px;
+    --section-spacing: var(--spacing-48);
   }
 }
 

@@ -16,7 +16,7 @@
 }
 
 .our-work-page main > .section.our-work-hero {
-  padding-block: var(--spacing-64);
+  padding-block: var(--spacing-64) var(--section-spacing);
 }
 
 .our-work-page .our-work-hero h1 {
@@ -43,7 +43,7 @@
 }
 
 .our-work-page main > .section.our-work-cases {
-  padding-bottom: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .our-work-page .our-work-cases > .default-content-wrapper > h2 {
@@ -61,7 +61,7 @@
 }
 
 .our-work-page .our-work-clients .client-logos {
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .our-work-page .our-work-clients .client-logos-item {
@@ -70,7 +70,7 @@
 }
 
 .our-work-page .our-work-solutions {
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .our-work-page .our-work-solutions h2 {
@@ -126,7 +126,7 @@
 }
 
 .our-work-page main > .section.our-work-form {
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 @media (width >= 600px) {
@@ -137,7 +137,7 @@
 
 @media (width >= 900px) {
   .our-work-page main > .section.our-work-hero {
-    padding-block: var(--spacing-96) var(--spacing-120);
+    padding-block: var(--spacing-96) var(--section-spacing);
   }
 
   .our-work-page .our-work-hero h1 {
@@ -156,18 +156,14 @@
   }
 
   .our-work-page main > .section.our-work-cases {
-    padding-bottom: var(--spacing-80);
+    padding-bottom: var(--section-spacing);
   }
 
   .our-work-page main > .section.our-work-clients > .client-logos-wrapper {
     padding: 0;
   }
 
-  .our-work-page .our-work-clients .client-logos {
-    padding-block: var(--spacing-80);
-  }
-
-  .our-work-page .our-work-clients .client-logos.roster .client-logos-rows {
+  .our-work-page   .our-work-page .our-work-clients .client-logos.roster .client-logos-rows {
     gap: var(--spacing-48);
   }
 
@@ -177,7 +173,7 @@
   }
 
   .our-work-page .our-work-solutions {
-    padding-block: var(--spacing-120) var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .our-work-page .our-work-solutions h2 {
@@ -208,6 +204,6 @@
   }
 
   .our-work-page main > .section.our-work-form {
-    padding-block: 0 var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 }

@@ -11,7 +11,7 @@ main > .section.hero-container:has(.hero.services):has(+ .stats-container) {
 main > .section > .stats-wrapper {
   box-sizing: border-box;
   max-width: calc(var(--grid-max-width) + 2 * var(--grid-margin-mobile));
-  padding: var(--spacing-40) var(--grid-margin-mobile);
+  padding: 0 var(--grid-margin-mobile);
 }
 
 .stats .stats-list {
@@ -77,10 +77,6 @@ main > .section > .stats-wrapper {
 }
 
 @media (width >= 900px) {
-  main > .section > .stats-wrapper {
-    padding-block: var(--spacing-80) var(--spacing-40);
-  }
-
   .stats .stats-list {
     grid-template-columns: repeat(var(--stats-columns), minmax(0, 1fr));
     justify-content: space-between;

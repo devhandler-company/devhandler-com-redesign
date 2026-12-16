@@ -4,7 +4,7 @@
 }
 
 .blog-listing-page main > .section:not(.hero-container) {
-  padding-block: var(--spacing-40);
+  padding-block: var(--section-spacing);
 }
 
 .blog-listing-page main > .section:not(.hero-container) > div {
@@ -22,10 +22,6 @@
 }
 
 @media (width >= 900px) {
-  .blog-listing-page main > .section:not(.hero-container) {
-    padding-block: var(--spacing-64);
-  }
-
   .blog-listing-page .section-intro-wrapper + .cards-wrapper {
     margin-top: var(--spacing-32);
   }

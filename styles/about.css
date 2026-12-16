@@ -3,7 +3,7 @@
 
 .about-page main > .section {
   margin: 0;
-  padding-block: var(--spacing-40);
+  padding-block: var(--section-spacing);
 }
 
 .about-page main > .section:empty {
@@ -39,9 +39,6 @@
   margin-top: var(--spacing-48);
 }
 
-.about-page main > .section.about-numbers {
-  padding-top: 0;
-}
 
 /* Only the eyebrow is authored above Mission and Vision. */
 .about-page main > .section.about-mission > .section-intro-wrapper {
@@ -87,11 +84,11 @@
 
 @media (width >= 900px) {
   .about-page main > .section {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .about-page main > .section.hero-container {
-    padding: 0;
+    padding: 0 0 var(--section-spacing);
   }
 
   /* The founder photo overhangs the card by ~85px; the gap leaves room for it. */
@@ -103,11 +100,8 @@
     margin-top: 0;
   }
 
-  .about-page main > .section.about-numbers {
-    padding-top: var(--spacing-40);
-  }
 
   .about-page main > .section.about-cta {
-    padding-bottom: var(--spacing-160);
+    padding-bottom: calc(2 * var(--section-spacing));
   }
 }

@@ -1,6 +1,6 @@
 main > .section.router-container {
   margin-block: 0;
-  padding-block: var(--spacing-40);
+  padding-block: var(--section-spacing);
 }
 
 main > .router-container > .router-wrapper,
@@ -127,10 +127,6 @@ main > .router-container > .section-intro-wrapper + .router-wrapper {
 }
 
 @media (width >= 900px) {
-  main > .section.router-container {
-    padding-block: var(--spacing-64);
-  }
-
   main > .router-container > .section-intro-wrapper + .router-wrapper {
     margin-top: var(--spacing-48);
   }

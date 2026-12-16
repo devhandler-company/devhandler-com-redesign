@@ -1,6 +1,6 @@
 main > .section.process-container {
   margin-block: 0;
-  padding-block: var(--spacing-40);
+  padding-block: var(--section-spacing);
 }
 
 main > .process-container > .process-wrapper,
@@ -99,10 +99,6 @@ main > .process-container > .section-intro-wrapper + .process-wrapper {
 }
 
 @media (width >= 900px) {
-  main > .section.process-container {
-    padding-block: var(--spacing-64);
-  }
-
   main > .process-container > .section-intro-wrapper + .process-wrapper {
     margin-top: calc(var(--spacing-48) + var(--spacing-4));
   }

@@ -1,13 +1,13 @@
 .service-detail-page main > .section {
   margin: 0;
-  padding-block: var(--spacing-48);
+  padding-block: var(--section-spacing);
 }
 
 body.service-detail-page main > .section {
   background: transparent;
 }
 
-.service-detail-page main > .section.process-container { padding-block: var(--spacing-48); }
+.service-detail-page main > .section.process-container { padding-block: var(--section-spacing); }
 
 .service-detail-page main > .section:empty {
   display: none;
@@ -292,10 +292,10 @@ body.service-detail-page main > .section {
 
 @media (width >= 900px) {
   .service-detail-page main > .section {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
-  .service-detail-page main > .section.process-container { padding-block: var(--spacing-80); }
+  .service-detail-page main > .section.process-container { padding-block: var(--section-spacing); }
 
   .service-detail-page main .section-intro {
     margin-bottom: var(--spacing-48);
@@ -318,7 +318,7 @@ body.service-detail-page main > .section {
     margin-inline: auto;
     padding-inline: var(--grid-margin-mobile);
     padding-top: var(--spacing-96);
-    padding-bottom: var(--spacing-48);
+    padding-bottom: var(--section-spacing);
   }
 
   .service-detail-page main > .service-detail-hero > div {
@@ -348,7 +348,7 @@ body.service-detail-page main > .section {
   }
 
   .service-detail-page main > .service-detail-clients {
-    padding-top: var(--spacing-80);
+    padding-top: var(--section-spacing);
     padding-bottom: var(--spacing-20);
   }
 
@@ -366,11 +366,10 @@ body.service-detail-page main > .section {
   }
 
   .service-detail-page main > .service-detail-form {
-    padding-top: 0;
-    padding-bottom: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .service-detail-page main > .service-detail-cta {
-    padding-block: var(--spacing-120);
+    padding-block: var(--section-spacing);
   }
 }

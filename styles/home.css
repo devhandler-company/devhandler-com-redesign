@@ -16,7 +16,7 @@
 
 .home-page main > .section {
   margin: 0;
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .home-page main > .section:empty {
@@ -30,11 +30,11 @@
 }
 
 .home-page main > .section.home-hero {
-  padding: 0 0 var(--spacing-64);
+  padding: 0 0 var(--section-spacing);
 }
 
 .home-page main > .section.home-work {
-  padding-top: var(--spacing-64);
+  padding-top: var(--section-spacing);
 }
 
 .home-page .section-intro-wrapper {
@@ -390,7 +390,12 @@
 }
 
 .home-page main > .section.home-context {
-  padding-top: var(--spacing-64);
+  padding-top: var(--section-spacing);
+}
+
+/* The reviews block keeps its own 48px bottom padding; it stands in for the section's. */
+.home-page main > .section.home-reviews {
+  padding-bottom: 0;
 }
 
 .home-page .aem-context {
@@ -863,15 +868,15 @@
 
 @media (width >= 900px) {
   .home-page main > .section {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .home-page main > .section.home-hero {
-    padding-bottom: var(--spacing-80);
+    padding-bottom: var(--section-spacing);
   }
 
   .home-page main > .section.home-work {
-    padding-top: var(--spacing-80);
+    padding-top: var(--section-spacing);
   }
 
   .home-page .hero.home {
@@ -1009,7 +1014,7 @@
   }
 
   .home-page main > .section.home-context {
-    padding-top: var(--spacing-80);
+    padding-top: var(--section-spacing);
   }
 
   .home-page .aem-context .aem-context-panels {

@@ -64,7 +64,7 @@
 
 .case-study-page main > .section {
   margin: 0;
-  padding-block: var(--spacing-64);
+  padding-block: var(--section-spacing);
 }
 
 .case-study-page main > .section:empty {
@@ -89,7 +89,7 @@
 }
 
 .case-study-page main > .section.case-hero {
-  padding: 0 0 calc(var(--spacing-64) + var(--spacing-12));
+  padding: 0 0 var(--section-spacing);
 
   /* The scaled hero artwork overflows its slot; keep it from adding a horizontal scrollbar. */
   overflow-x: clip;
@@ -714,11 +714,11 @@
 
 @media (width >= 900px) {
   .case-study-page main > .section {
-    padding-block: var(--spacing-80);
+    padding-block: var(--section-spacing);
   }
 
   .case-study-page main > .section.case-hero {
-    padding-bottom: var(--spacing-80);
+    padding-bottom: var(--section-spacing);
   }
 
   .case-study-page main > .section.case-glance {
