@@ -17,7 +17,7 @@ const CATEGORIES = [
     id: 'analytics',
     title: 'Analytics',
     required: false,
-    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings). Off unless you allow it.',
+    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings). Without your permission they still run, but set no cookies: Google receives only limited signals without an identifier, and Clarity treats every page view as a separate visit.',
   },
   {
     id: 'marketing',
@@ -148,7 +148,7 @@ export async function showBanner(save, customize) {
       'div',
       { class: 'consent-copy' },
       el('h2', { class: 'consent-title' }, 'Cookies and privacy'),
-      el('p', { class: 'consent-text' }, 'We use necessary cookies to run this site. With your permission we also use analytics cookies to understand how it is used, and marketing cookies to measure our ads. Read our ', policyLink(), '.'),
+      el('p', { class: 'consent-text' }, 'We use necessary cookies to run this site and measure visits without cookies. With your permission we also use analytics cookies to understand how it is used, and marketing cookies to measure our ads. Read our ', policyLink(), '.'),
     ),
     el(
       'div',

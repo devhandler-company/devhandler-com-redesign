@@ -20,7 +20,7 @@ const LEFTOVER_COOKIES = /(^|;\s*)(_ga|_gid|_gcl_|_clck|_clsk|__oppref|__obref)/
  * true: advanced consent mode. GA4 and Clarity load on every visit and run without cookies
  * until the visitor opts in. Needs the privacy policy to describe it before it ships.
  */
-const COOKIELESS_BEFORE_CONSENT = false;
+const COOKIELESS_BEFORE_CONSENT = true;
 
 let memory = null; // fallback when localStorage is blocked
 let current = { analytics: false, marketing: false };

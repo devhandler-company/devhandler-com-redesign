@@ -1,6 +1,7 @@
 /*
- * GA4 interaction events. Imported from consented.js only after analytics consent,
- * so window.gtag exists; after a withdrawal ga-disable-<ID> stops the hits.
+ * GA4 interaction events. Started from consented.js together with the Google tag. Without
+ * analytics consent (advanced consent mode) they go out as cookieless pings; in basic mode
+ * ga-disable-<ID> stops the hits after a withdrawal.
  * generate_lead is sent by blocks/form/form.js after a successful submit.
  */
 
