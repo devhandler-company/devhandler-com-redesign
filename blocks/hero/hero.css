@@ -627,16 +627,17 @@ main > .section > .hero-wrapper:has(> .hero:is(.home, .services, .blog, .about))
 
 /* Adobe partner badge: the badge replaces the whole card and needs a light surface. */
 .hero.about .hero-trust li.hero-trust-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  padding: 0;
   border-color: var(--text-primary);
   background: var(--text-primary);
+  overflow: hidden;
 }
 
 .hero.about .hero-trust li.hero-trust-badge img {
+  width: 222px;
   max-width: 100%;
-  height: var(--size-control-md);
+  height: auto;
   padding: 0;
   border-radius: 0;
   background: none;
