@@ -264,6 +264,22 @@ export default function decorate(block) {
     }
   });
 
+  // The Adobe partner badge already shows the brand and partner level, so it replaces the whole
+  // Adobe Trust card (logo, bold title and description) on every hero variant.
+  trust.querySelectorAll(':scope > li').forEach((item) => {
+    const title = cellText(item.querySelector('strong')).toLowerCase();
+    const adobeLogo = [...item.querySelectorAll('img')]
+      .some((image) => /badge-adobe|adobe-partner/i.test(image.getAttribute('src') || ''));
+    if (title !== 'adobe' && !adobeLogo) return;
+    item.classList.add('hero-trust-badge');
+    item.replaceChildren(createOptimizedPicture(
+      '/blocks/hero/badge-adobe-silver.webp',
+      'Adobe Silver Solution Partner, Specialized: Adobe Experience Manager Sites',
+      false,
+      [{ width: '326' }],
+    ));
+  });
+
   if (block.classList.contains('home')) {
     const heading = content.querySelector('h1');
     const lastBreak = [...(heading?.querySelectorAll('br') || [])].at(-1);
@@ -383,7 +399,7 @@ export default function decorate(block) {
     if (trust.hasChildNodes()) {
       trust.querySelectorAll(':scope > li').forEach((item) => {
         const title = cellText(item.querySelector('strong')).toLowerCase();
-        const logo = title === 'adobe' ? 'badge-adobe-silver.webp' : title === 'clutch' && 'badge-clutch.webp';
+        const logo = title === 'clutch' && 'badge-clutch.webp';
         if (logo && !item.querySelector('img')) {
           // The adjacent authored title supplies the accessible name of this logo.
           item.prepend(createOptimizedPicture(`/blocks/hero/${logo}`, '', false, [{ width: '120' }]));

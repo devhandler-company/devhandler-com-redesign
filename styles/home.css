@@ -281,6 +281,28 @@
   line-height: var(--type-heading-xs-line-height);
 }
 
+/* Adobe partner badge: the badge replaces the whole card and needs a light surface. */
+.home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge {
+  align-items: center;
+  justify-content: center;
+  background: var(--text-primary);
+}
+
+.home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge picture {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge img {
+  width: auto;
+  max-width: 100%;
+  height: var(--size-control-md);
+}
+
 @media (forced-colors: active) {
   .home-page .hero.home .hero-stat-value {
     background: none;
@@ -940,6 +962,19 @@
     grid-column: 1;
     grid-row: 1 / span 2;
     align-self: center;
+  }
+
+  .home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge picture {
+    grid-row: auto;
+  }
+
+  .home-page .hero.home .hero-proof .hero-trust li.hero-trust-badge img {
+    height: var(--size-control-lg);
   }
 
   .home-page .section-intro-wrapper {
