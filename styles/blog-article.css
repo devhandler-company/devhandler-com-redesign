@@ -449,7 +449,8 @@
 .hero.blog.article .hero-media img {
   display: block;
   width: 100%;
-  max-height: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
