@@ -17,7 +17,13 @@ const CATEGORIES = [
     id: 'analytics',
     title: 'Analytics',
     required: false,
-    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings), and to measure ChatGPT ads with the OpenAI pixel. Off unless you allow it.',
+    text: 'Help us understand how the site is used, with Google Analytics and Microsoft Clarity (including anonymised session recordings). Off unless you allow it.',
+  },
+  {
+    id: 'marketing',
+    title: 'Marketing',
+    required: false,
+    text: 'Measure how our ads perform: Google Ads signals through Google Analytics, and ChatGPT ads with the OpenAI pixel. Off unless you allow it.',
   },
 ];
 
@@ -142,7 +148,7 @@ export async function showBanner(save, customize) {
       'div',
       { class: 'consent-copy' },
       el('h2', { class: 'consent-title' }, 'Cookies and privacy'),
-      el('p', { class: 'consent-text' }, 'We use necessary cookies to run this site. With your permission we also use analytics cookies to understand how it is used and to improve it. Read our ', policyLink(), '.'),
+      el('p', { class: 'consent-text' }, 'We use necessary cookies to run this site. With your permission we also use analytics cookies to understand how it is used, and marketing cookies to measure our ads. Read our ', policyLink(), '.'),
     ),
     el(
       'div',
