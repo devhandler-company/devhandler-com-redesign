@@ -1208,6 +1208,36 @@
   line-height: var(--type-body-sm-line-height);
 }
 
+/* Phones: two people per row, square photos and compact text. */
+@media (width < 600px) {
+  .cards.team .cards-list {
+    gap: var(--spacing-12);
+  }
+
+  .cards.team .cards-item {
+    flex-basis: calc((100% - var(--spacing-12)) / 2);
+  }
+
+  .cards.team .cards-media {
+    aspect-ratio: 1;
+  }
+
+  .cards.team .cards-team-body {
+    gap: var(--spacing-4);
+    padding: var(--spacing-12);
+  }
+
+  .cards.team .cards-title {
+    font-size: var(--type-heading-xs-font-size);
+    line-height: var(--type-heading-xs-line-height);
+  }
+
+  .cards.team .cards-team-role {
+    font-size: var(--type-body-xs-font-size);
+    line-height: var(--type-body-xs-line-height);
+  }
+}
+
 @media (width >= 600px) {
   .cards.four-up .cards-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
