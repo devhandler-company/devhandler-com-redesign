@@ -20,6 +20,11 @@ body.service-detail-page main > .section {
   padding-inline: var(--grid-margin-mobile);
 }
 
+/* Stats followed by cards in one section: same rhythm as intro to content */
+.service-detail-page main > .section > .stats-wrapper + .cards-wrapper {
+  margin-top: var(--spacing-24);
+}
+
 .service-detail-page main .section-intro {
   padding: 0;
   margin-bottom: var(--spacing-24);
@@ -296,6 +301,10 @@ body.service-detail-page main > .section {
   }
 
   .service-detail-page main > .section.process-container { padding-block: var(--section-spacing); }
+
+  .service-detail-page main > .section > .stats-wrapper + .cards-wrapper {
+    margin-top: var(--spacing-48);
+  }
 
   .service-detail-page main .section-intro {
     margin-bottom: var(--spacing-48);
