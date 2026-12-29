@@ -1161,6 +1161,13 @@
   }
 }
 
+/* Team photo carousel: same column as the Section Intro. */
+.home-page .home-team .photo-carousel-wrapper {
+  box-sizing: border-box;
+  max-width: calc(var(--grid-max-width) + 2 * var(--grid-margin-mobile));
+  padding-inline: var(--grid-margin-mobile);
+}
+
 /* Team photos: align the mosaic with the Section Intro; the mobile strip bleeds right. */
 .home-page .home-team .gallery-wrapper {
   box-sizing: border-box;
