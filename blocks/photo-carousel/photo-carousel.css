@@ -1,0 +1,175 @@
+.photo-carousel:empty {
+  display: none;
+}
+
+.photo-carousel .photo-carousel-track {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  list-style: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photo-carousel .photo-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-carousel .photo-carousel-track:focus-visible {
+  outline: var(--size-border-strong) solid var(--accent-mint);
+  outline-offset: var(--spacing-4);
+}
+
+.photo-carousel .photo-carousel-slide {
+  flex: 0 0 88%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  opacity: 0.4;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.photo-carousel .photo-carousel-slide.is-active,
+.photo-carousel.photo-carousel-single .photo-carousel-slide {
+  opacity: 1;
+  cursor: default;
+}
+
+.photo-carousel.photo-carousel-single .photo-carousel-slide {
+  flex-basis: 100%;
+}
+
+.photo-carousel .photo-carousel-slide picture,
+.photo-carousel .photo-carousel-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo-carousel .photo-carousel-slide img {
+  object-fit: cover;
+}
+
+.photo-carousel .photo-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-16);
+}
+
+.photo-carousel .photo-carousel-dots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+/* The button is a 24px target; the visible dot is drawn inside it. */
+.photo-carousel .photo-carousel-dot {
+  display: grid;
+  place-items: center;
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  cursor: pointer;
+}
+
+.photo-carousel .photo-carousel-dot::before {
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--radius-pill);
+  background: var(--text-secondary);
+  content: '';
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.photo-carousel .photo-carousel-dot:hover::before {
+  background: var(--text-primary);
+}
+
+.photo-carousel .photo-carousel-dot[aria-current='true']::before {
+  width: var(--spacing-20);
+  background: var(--accent-mint);
+}
+
+.photo-carousel .photo-carousel-arrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  margin: 0;
+  padding: 0;
+  border: var(--size-border) solid var(--border-hover);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.photo-carousel .photo-carousel-arrow::before {
+  width: 10px;
+  height: 10px;
+  border: solid currentcolor;
+  border-width: var(--size-border-strong) var(--size-border-strong) 0 0;
+  content: '';
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.photo-carousel .photo-carousel-prev::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.photo-carousel .photo-carousel-arrow:hover {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+}
+
+.photo-carousel :is(.photo-carousel-arrow, .photo-carousel-dot):focus-visible {
+  outline: var(--size-border-strong) solid var(--accent-mint);
+  outline-offset: 2px;
+}
+
+.photo-carousel .photo-carousel-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 900px) {
+  .photo-carousel .photo-carousel-track {
+    gap: var(--spacing-16);
+    border-radius: var(--radius-lg);
+  }
+
+  .photo-carousel .photo-carousel-slide {
+    flex-basis: 76%;
+    border-radius: var(--radius-lg);
+  }
+
+  .photo-carousel .photo-carousel-controls {
+    margin-top: var(--spacing-24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel .photo-carousel-slide,
+  .photo-carousel .photo-carousel-dot::before {
+    transition: none;
+  }
+}
