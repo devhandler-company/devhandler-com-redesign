@@ -20,11 +20,6 @@
   display: none;
 }
 
-.photo-carousel .photo-carousel-track:focus-visible {
-  outline: var(--size-border-strong) solid var(--accent-mint);
-  outline-offset: var(--spacing-4);
-}
-
 .photo-carousel .photo-carousel-slide {
   flex: 0 0 88%;
   aspect-ratio: 3 / 2;
@@ -32,7 +27,6 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   opacity: 0.4;
-  cursor: pointer;
   scroll-snap-align: center;
   transition: opacity 0.3s ease;
 }
@@ -40,11 +34,28 @@
 .photo-carousel .photo-carousel-slide.is-active,
 .photo-carousel.photo-carousel-single .photo-carousel-slide {
   opacity: 1;
-  cursor: default;
 }
 
 .photo-carousel.photo-carousel-single .photo-carousel-slide {
   flex-basis: 100%;
+}
+
+.photo-carousel .photo-carousel-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* Drawn inside the photo: the slide and track clip anything outside it. */
+.photo-carousel .photo-carousel-open:focus-visible {
+  outline: var(--size-border-strong) solid var(--accent-mint);
+  outline-offset: calc(-1 * var(--spacing-4));
 }
 
 .photo-carousel .photo-carousel-slide picture,
@@ -151,7 +162,133 @@
   white-space: nowrap;
 }
 
+/* Full-size viewer */
+body.photo-carousel-viewer-open {
+  overflow: hidden;
+}
+
+.photo-carousel .photo-carousel-viewer {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--spacing-16);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.photo-carousel .photo-carousel-viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.photo-carousel .photo-carousel-viewer::backdrop {
+  background: rgb(0 0 0 / 90%);
+}
+
+.photo-carousel .photo-carousel-viewer-image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 2 * var(--spacing-80));
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.photo-carousel .photo-carousel-viewer[open] .photo-carousel-viewer-image {
+  animation: photo-carousel-enlarge 0.25s ease-out;
+}
+
+@keyframes photo-carousel-enlarge {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.photo-carousel .photo-carousel-viewer-count {
+  position: absolute;
+  bottom: var(--spacing-24);
+  left: 50%;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--type-body-sm-font-size);
+  transform: translateX(-50%);
+}
+
+.photo-carousel .photo-carousel-viewer .photo-carousel-arrow {
+  position: absolute;
+  bottom: var(--spacing-16);
+  background: rgb(0 0 0 / 50%);
+}
+
+.photo-carousel .photo-carousel-viewer .photo-carousel-prev {
+  left: var(--spacing-16);
+}
+
+.photo-carousel .photo-carousel-viewer .photo-carousel-next {
+  right: var(--spacing-16);
+}
+
+.photo-carousel .photo-carousel-viewer-close {
+  position: absolute;
+  top: var(--spacing-16);
+  right: var(--spacing-16);
+  display: grid;
+  place-items: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  margin: 0;
+  padding: 0;
+  border: var(--size-border) solid var(--border-hover);
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 50%);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.photo-carousel .photo-carousel-viewer-close::before,
+.photo-carousel .photo-carousel-viewer-close::after {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: var(--size-border-strong);
+  background: currentcolor;
+  content: '';
+  transform: rotate(45deg);
+}
+
+.photo-carousel .photo-carousel-viewer-close::after {
+  transform: rotate(-45deg);
+}
+
+.photo-carousel .photo-carousel-viewer-close:hover {
+  border-color: var(--accent-mint);
+  color: var(--accent-mint);
+}
+
+.photo-carousel .photo-carousel-viewer-close:focus-visible {
+  outline: var(--size-border-strong) solid var(--accent-mint);
+  outline-offset: 2px;
+}
+
 @media (width >= 900px) {
+  .photo-carousel .photo-carousel-viewer {
+    padding-inline: var(--spacing-96);
+  }
+
+  .photo-carousel .photo-carousel-viewer-image {
+    max-height: calc(100dvh - 2 * var(--spacing-64));
+  }
+
+  .photo-carousel .photo-carousel-viewer .photo-carousel-arrow {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
   .photo-carousel .photo-carousel-track {
     gap: var(--spacing-16);
     border-radius: var(--radius-lg);
@@ -171,5 +308,9 @@
   .photo-carousel .photo-carousel-slide,
   .photo-carousel .photo-carousel-dot::before {
     transition: none;
+  }
+
+  .photo-carousel .photo-carousel-viewer[open] .photo-carousel-viewer-image {
+    animation: none;
   }
 }

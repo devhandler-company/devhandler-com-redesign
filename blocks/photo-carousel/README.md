@@ -15,9 +15,12 @@ Rows without a picture are ignored, a table without pictures renders nothing, an
 a single picture renders without controls.
 
 - Photos display at 3:2; other ratios are cropped to fit.
-- Visitors move it with swipe or trackpad, the arrow buttons, the dots, ← / → keys
-  when the photos are focused, or a click on a neighbouring photo. The arrows wrap
-  from the last photo to the first. It never moves on its own.
+- Visitors move it with swipe or trackpad, the arrow buttons, the dots or ← / → keys
+  when a photo is focused. The arrows wrap from the last photo to the first. It
+  never moves on its own.
+- Clicking a photo (or Enter/Space on it) opens it full size over the page. Arrows,
+  ← / → keys and swipe change the photo there; Esc, × or a click outside the photo
+  closes it, and the carousel moves to the photo last viewed.
 - Use web-sized JPGs (~2400 px long side, < 600 KB).
 
 For a mosaic of all photos at once, use [Gallery](../gallery/README.md).
