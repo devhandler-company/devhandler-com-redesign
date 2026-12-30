@@ -4,7 +4,8 @@
  * pipeline uses lossy WebP (optimize=medium), which bands gradients and
  * softens text edges.
  */
-const WIDTHS = [750, 1500];
+// Phones get 1500 px too: at 2-3x pixel density a 750 px image looks soft.
+const WIDTHS = [1500];
 
 export default function losslessPicture(picture, sizes) {
   const image = picture?.querySelector('img');
