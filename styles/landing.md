@@ -9,10 +9,12 @@ Do not link the page from nav, footer, `/services` or the blog. Do not block it 
 mobile, `scripts/landing-page.js` repeats the first button that leads to an on-page form as a
 sticky bar and hides it while a form is on screen.
 
+Partner and proof badges are the Hero `Trust` rows used on About. On mobile they move below the
+form.
+
 | Section style | Id | Blocks |
 | --- | --- | --- |
-| service-detail-hero, landing-hero | hero-form | Hero (services), Form (lead, compact) |
-| landing-proof | | Native bullet list |
+| service-detail-hero, landing-hero | hero-form | Hero (services, about) with Trust rows for the badges, Form (lead, compact) |
 | service-detail-challenges | | Section Intro, Cards (challenge), bold CTA link |
 | landing-compare | | Section Intro, Table (comparison); the last column is highlighted |
 | service-detail-process | | Section Intro with CTA, Process |
