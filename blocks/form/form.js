@@ -5,6 +5,10 @@ const DEFAULT_SCHEDULE_LABEL = 'Schedule a call';
 const ERROR_MESSAGE = 'Something went wrong. Please try again.';
 // Honeypot: humans never see this field, simple bots fill every input.
 const HONEYPOT_NAME = 'website';
+// Form (lead): campaign landing pages ask for less than the shared contact form.
+const LEAD_ROLES = ['A team that runs AEM', 'An agency or integrator'];
+const LEAD_TIMELINES = ['This month', 'This quarter', 'Later', 'Not sure'];
+const LEAD_PLACEHOLDER = 'Our release is blocked by..., we have two AEM engineers';
 
 let instanceCount = 0;
 
@@ -115,10 +119,34 @@ function buildAfterText(config) {
   return paragraph;
 }
 
+/** Optional rich-text row: keeps authored links, for example "Prefer to talk now? Book a call". */
+function buildRichText(cell, className) {
+  if (!textOf(cell)) return null;
+  const paragraph = document.createElement('p');
+  paragraph.className = className;
+  paragraph.append(...inlineNodesOf(cell));
+  paragraph.querySelectorAll('a').forEach((link) => {
+    const href = safeURL(link.getAttribute('href'));
+    if (!href) {
+      link.replaceWith(...link.childNodes);
+      return;
+    }
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+  return paragraph;
+}
+
 function buildIntro(config) {
   const intro = document.createElement('div');
   intro.className = 'form-intro';
-  [buildEyebrow(config), buildTitle(config), buildLabels(config), buildAfterText(config)]
+  [
+    buildEyebrow(config),
+    buildTitle(config),
+    buildLabels(config),
+    buildAfterText(config),
+    buildRichText(config['secondary line'], 'form-secondary-line'),
+  ]
     .filter(Boolean)
     .forEach((element) => intro.append(element));
   return intro;
@@ -227,6 +255,56 @@ function buildFields(instanceId, labelled) {
   return fields;
 }
 
+function buildSelect(name, labelText, options, required, instanceId) {
+  const wrapper = buildField('select', null, name, labelText, required, instanceId, false);
+  const select = wrapper.querySelector('select');
+  select.removeAttribute('placeholder');
+  const prompt = new Option('Select an option', '');
+  prompt.disabled = required;
+  select.append(prompt, ...options.map((option) => new Option(option, option)));
+  select.value = '';
+  return wrapper;
+}
+
+/** Email, role and problem; `full` adds the team size and the timeline. */
+function buildLeadFields(instanceId, full) {
+  const fields = document.createElement('div');
+  fields.className = 'form-fields';
+  const email = buildField('input', 'email', 'email', 'Work email*', true, instanceId, false);
+  email.querySelector('input').placeholder = 'name@company.com';
+  const problem = buildField('textarea', null, 'description', 'What needs solving or fixing*', true, instanceId, false);
+  problem.querySelector('textarea').placeholder = LEAD_PLACEHOLDER;
+  fields.append(email, buildSelect('role', 'I am*', LEAD_ROLES, true, instanceId), problem);
+  if (full) {
+    const team = buildField('input', 'text', 'team', 'Team size on your side', false, instanceId, false);
+    team.querySelector('input').placeholder = '';
+    fields.append(team, buildSelect('timeline', 'Timeline', LEAD_TIMELINES, false, instanceId));
+  }
+  fields.append(buildConsent(), buildHoneypot(instanceId));
+  return fields;
+}
+
+/**
+ * The contact Worker requires a name and emails only name, phone, email, industry and
+ * description, so the lead answers travel inside the description.
+ */
+function toLeadPayload({
+  role, team, timeline, description, ...data
+}) {
+  const details = [
+    ['I am', role],
+    ['Team size', team],
+    ['Timeline', timeline],
+    ['Page', window.location.pathname],
+  ].filter(([, value]) => value?.trim()).map(([label, value]) => `${label}: ${value.trim()}`);
+  return {
+    ...data,
+    name: data.email,
+    industry: 'Not asked on this form',
+    description: `${description.trim()} [${details.join(' | ')}]`,
+  };
+}
+
 function buildActions(config) {
   const actions = document.createElement('div');
   actions.className = 'form-actions';
@@ -282,7 +360,7 @@ function showThankYou(form, config) {
   heading.focus();
 }
 
-function handleSubmit(form, endpoint, config) {
+function handleSubmit(form, endpoint, config, toPayload = (data) => data) {
   const renderedAt = Date.now();
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -302,7 +380,7 @@ function handleSubmit(form, endpoint, config) {
     if (schedule) schedule.setAttribute('aria-disabled', 'true');
 
     try {
-      const data = Object.fromEntries(new FormData(form).entries());
+      const data = toPayload(Object.fromEntries(new FormData(form).entries()));
       // Time on form, checked by the Worker: instant submits are scripts.
       data.elapsed = Date.now() - renderedAt;
       const response = await fetch(endpoint, {
@@ -347,13 +425,21 @@ export default function decorate(block) {
 
   const form = document.createElement('form');
   form.className = 'form-panel';
-  form.append(buildFields(instanceCount, block.classList.contains('labelled')), buildActions(config), buildError());
+  const lead = block.classList.contains('lead');
+  form.append(...[
+    lead
+      ? buildLeadFields(instanceCount, block.classList.contains('full'))
+      : buildFields(instanceCount, block.classList.contains('labelled')),
+    buildActions(config),
+    buildRichText(config.microcopy, 'form-microcopy'),
+    buildError(),
+  ].filter(Boolean));
 
   const submit = form.querySelector('.form-submit');
   if (!endpoint) {
     submit.disabled = true;
   } else {
-    handleSubmit(form, endpoint, config);
+    handleSubmit(form, endpoint, config, lead ? toLeadPayload : undefined);
   }
 
   card.append(intro, form);

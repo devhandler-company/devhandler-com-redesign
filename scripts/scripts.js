@@ -290,7 +290,7 @@ async function loadEager(doc) {
   await defaultBackground;
   if (doc.body.classList.contains('service-detail-page')) {
     const firstSection = doc.querySelector('main > div');
-    const firstBlocks = ['hero', 'stats'].filter((name) => firstSection?.querySelector(`.${name}`));
+    const firstBlocks = ['hero', 'stats', 'form'].filter((name) => firstSection?.querySelector(`.${name}`));
     firstBlocks.forEach((name) => {
       const preload = doc.createElement('link');
       preload.rel = 'modulepreload';
@@ -301,9 +301,10 @@ async function loadEager(doc) {
       .catch(() => { /* Preserve the normal fallback if a font request fails. */ });
     await Promise.all([
       fonts,
-      loadCSS(`${window.hlx.codeBasePath}/styles/service-detail.css`).catch(() => {
-        /* Preserve readable content if the page stylesheet is unavailable. */
-      }),
+      ...['service-detail', ...(doc.body.classList.contains('landing-page') ? ['landing'] : [])]
+        .map((name) => loadCSS(`${window.hlx.codeBasePath}/styles/${name}.css`).catch(() => {
+          /* Preserve readable content if the page stylesheet is unavailable. */
+        })),
       ...firstBlocks.map((name) => loadCSS(`${window.hlx.codeBasePath}/blocks/${name}/${name}.css`)
         .catch(() => { /* Keep content readable when block styling is unavailable. */ })),
     ]);
@@ -419,6 +420,9 @@ async function loadLazy(doc) {
   await loadSections(main);
   await contactForm;
   document.dispatchEvent(new CustomEvent('contact-form-ready'));
+  if (document.body.classList.contains('landing-page')) {
+    import('./landing-page.js').then(({ default: addStickyCta }) => addStickyCta(main));
+  }
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;

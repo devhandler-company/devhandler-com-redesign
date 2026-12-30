@@ -1,0 +1,313 @@
+/* Campaign landing pages. Loaded after service-detail.css for `service-detail-page, landing-page`. */
+
+/* Campaign visitors get the logo without the site navigation. */
+.landing-page header :is(.nav-sections, .nav-tools, .nav-hamburger) {
+  display: none;
+}
+
+/* Hero: copy and the short form side by side */
+.landing-page .hero.services .hero-content em {
+  color: var(--text-meta);
+  font-size: var(--type-body-sm-font-size);
+  font-style: normal;
+}
+
+.landing-page main > .service-detail-hero > .form-wrapper {
+  padding-top: var(--spacing-32);
+}
+
+.landing-page main .landing-sticky a.button {
+  width: 100%;
+  min-height: var(--size-control-lg);
+  border-color: var(--action-primary);
+  background: var(--action-primary);
+  color: var(--text-primary);
+}
+
+.landing-page main .section .button-wrapper a.button {
+  min-height: var(--size-control-lg);
+  padding-inline: var(--spacing-32);
+  border-color: var(--action-primary);
+  background: var(--action-primary);
+  color: var(--text-primary);
+}
+
+.landing-page main .section .button-wrapper a.button:hover {
+  border-color: var(--action-primary-hover);
+  background: var(--action-primary-hover);
+}
+
+.landing-page main > .section .button-wrapper {
+  margin: var(--spacing-32) 0 0;
+}
+
+.landing-page main > .section :is(a.button, .router-entry):focus-visible {
+  outline: var(--size-border-strong) solid var(--focus-ring);
+  outline-offset: var(--spacing-4);
+}
+
+/* CTA targets stop below the fixed header */
+.landing-page main > .section {
+  scroll-margin-top: var(--spacing-48);
+}
+
+/* Proof strip */
+.landing-page .landing-proof ul {
+  display: grid;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-page .landing-proof li {
+  padding: var(--spacing-20);
+  border: var(--size-border) solid var(--border-dark);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  font-size: var(--type-body-sm-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-body-sm-line-height);
+}
+
+/* Comparison: the last column is ours */
+.landing-page .table.comparison thead th:first-child {
+  color: transparent;
+}
+
+.landing-page .table.comparison td:first-child .table-cell-label {
+  display: none;
+}
+
+.landing-page .table.comparison td:first-child {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.landing-page .table.comparison td:last-child {
+  background: var(--action-primary);
+  color: var(--text-primary);
+}
+
+.landing-page .table.comparison td:last-child .table-cell-label {
+  color: inherit;
+}
+
+.landing-page .table.comparison td:last-child .table-cell-content {
+  position: relative;
+  padding-left: var(--spacing-24);
+}
+
+.landing-page .table.comparison td:last-child .table-cell-content::before {
+  position: absolute;
+  left: 0;
+  content: "✓" / "";
+}
+
+/* Who joins: cards pick up the brand gradient on hover */
+.landing-page .cards.reason .cards-card {
+  background-image: linear-gradient(135deg, transparent, transparent);
+  transition: border-color 200ms ease;
+}
+
+.landing-page .cards.reason .cards-card:hover {
+  border-color: var(--accent-mint);
+  background-image: linear-gradient(135deg,
+    var(--action-primary),
+    color-mix(in srgb, var(--accent-mint) 45%, var(--bg-card)));
+}
+
+.landing-page .cards.reason .cards-card:hover :is(.cards-info-label, .cards-info-description) {
+  color: var(--text-primary);
+}
+
+/* Formats: numbered full-width rows */
+.landing-page .router .router-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-bottom: var(--size-border) solid var(--border-subtle);
+}
+
+.landing-page .router .router-entry {
+  align-items: flex-start;
+  padding: var(--spacing-24) 0;
+  border: 0;
+  border-top: var(--size-border) solid var(--border-subtle);
+  border-radius: 0;
+  background: none;
+}
+
+.landing-page .router .router-index {
+  min-width: var(--spacing-48);
+  color: var(--accent-blue-light);
+  font-family: var(--type-display-subsection-font-family);
+  font-size: var(--type-display-subsection-font-size);
+  line-height: 1;
+}
+
+.landing-page .router .router-title {
+  font-size: var(--type-heading-lg-font-size);
+  line-height: var(--type-heading-lg-line-height);
+}
+
+.landing-page .router a.router-entry:hover .router-title {
+  color: var(--accent-blue-light);
+}
+
+/* Cases: photo beside the list */
+.landing-page .landing-cases picture,
+.landing-page .landing-cases img {
+  display: block;
+  width: 100%;
+}
+
+.landing-page .landing-cases p:has(picture) {
+  margin: 0 0 var(--spacing-24);
+}
+
+.landing-page .landing-cases img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.landing-page .landing-cases .list-items {
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: var(--size-border) solid var(--border-subtle);
+}
+
+.landing-page .landing-cases .list-items > li {
+  padding-block: var(--spacing-20);
+  border-top: var(--size-border) solid var(--border-subtle);
+}
+
+.landing-page .landing-cases .list-marker {
+  display: none;
+}
+
+.landing-page .landing-cases .list-title {
+  font-family: var(--type-heading-md-font-family);
+  font-size: var(--type-heading-md-font-size);
+  font-weight: var(--type-heading-md-font-weight);
+  letter-spacing: normal;
+  line-height: var(--type-heading-md-line-height);
+}
+
+.landing-page .landing-cases .list-description {
+  color: var(--text-secondary);
+}
+
+/* Sticky CTA, mobile only */
+.landing-page main > .landing-sticky {
+  position: fixed;
+  z-index: 50;
+  inset: auto 0 0;
+  margin: 0;
+  padding: var(--spacing-12) var(--grid-margin-mobile);
+  padding-bottom: calc(var(--spacing-12) + env(safe-area-inset-bottom));
+  border-top: var(--size-border) solid var(--border-dark);
+  background: var(--bg-header);
+}
+
+.landing-page main > .landing-sticky[hidden] {
+  display: none;
+}
+
+@media (width >= 600px) {
+  .landing-page .landing-proof ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .landing-page main > .service-detail-hero > .form-wrapper {
+    padding-top: 0;
+  }
+
+  .landing-page .hero.services h1 {
+    font-size: var(--type-display-section-font-size);
+    line-height: var(--type-display-section-line-height);
+  }
+
+  .landing-page .landing-proof ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .landing-page .table.comparison tr {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr);
+    gap: 0;
+    border-bottom: 0;
+  }
+
+  .landing-page .table.comparison :is(th, td) {
+    padding-inline: var(--spacing-24);
+  }
+
+  .landing-page .table.comparison :is(th, td):first-child {
+    padding-left: 0;
+  }
+
+  .landing-page .table.comparison thead th {
+    font-size: var(--type-heading-sm-font-size);
+    text-transform: none;
+  }
+
+  .landing-page .table.comparison thead th:last-child {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--action-primary);
+    color: var(--text-primary);
+  }
+
+  .landing-page .table.comparison thead tr {
+    border-top: 0;
+  }
+
+  .landing-page .table.comparison tbody tr:last-child td:last-child {
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .landing-page .router .router-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--spacing-24);
+  }
+
+  .landing-page .router .router-index {
+    min-width: var(--spacing-80);
+  }
+
+  .landing-page main > .landing-cases {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--spacing-48);
+    box-sizing: border-box;
+    max-width: calc(var(--grid-max-width) + 2 * var(--grid-margin-mobile));
+    margin-inline: auto;
+    padding-inline: var(--grid-margin-mobile);
+  }
+
+  .landing-page main > .landing-cases > div {
+    margin: 0;
+    padding: 0;
+  }
+
+  .landing-page main > .landing-cases > .section-intro-wrapper {
+    grid-column: 1 / -1;
+  }
+
+  .landing-page .landing-cases :is(.default-content-wrapper, p, picture) {
+    height: 100%;
+    margin: 0;
+  }
+
+  .landing-page .landing-cases img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .landing-page main > .landing-sticky {
+    display: none;
+  }
+}

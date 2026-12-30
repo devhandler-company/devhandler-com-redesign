@@ -442,3 +442,63 @@ main .form-consent-label a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Lead form for campaign landing pages: visible labels, selects and an optional narrow card. */
+/* stylelint-disable no-descending-specificity */
+.form.lead .form-field-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin-bottom: var(--spacing-8);
+  overflow: visible;
+  clip-path: none;
+  color: var(--text-primary-dark);
+  font-size: var(--type-body-xs-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--type-body-xs-line-height);
+  white-space: normal;
+}
+
+.form.lead .form-input { color: var(--text-primary-dark); }
+
+.form.lead :is(input, textarea, select, button, a):focus-visible {
+  outline: var(--size-border-strong) solid var(--action-primary);
+  outline-offset: var(--spacing-4);
+}
+
+.form.lead :is(.form-microcopy, .form-secondary-line) {
+  margin: 0;
+  color: var(--text-dark-body);
+  font-size: var(--type-body-xs-font-size);
+  line-height: var(--type-body-xs-line-height);
+}
+
+.form.lead .form-secondary-line { font-size: var(--type-body-sm-font-size); }
+
+.form.lead .form-secondary-line a {
+  color: var(--action-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.form.lead.compact .form-card {
+  flex-direction: column;
+  gap: var(--spacing-20);
+  padding: var(--spacing-24);
+}
+
+.form.lead.compact .form-intro { flex: none; }
+
+.form.lead.compact .form-title {
+  max-width: none;
+  font-size: var(--type-heading-lg-font-size);
+  line-height: var(--type-heading-lg-line-height);
+}
+
+.form.lead.compact .form-panel {
+  flex: none;
+  width: 100%;
+}
+
+.form.lead.compact .form-submit { width: 100%; }
+/* stylelint-enable no-descending-specificity */

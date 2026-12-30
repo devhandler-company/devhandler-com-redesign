@@ -31,3 +31,15 @@ The section takes the template's existing style and anchor id: `home-form` /
 `contact-us-form` on Home, `services-form` / `services-contact`,
 `our-work-form` / `our-work-contact` and `service-detail-form` /
 `service-contact` on those templates, and `contact-us-form` elsewhere.
+
+## Lead variant
+
+`Form (lead)` is for campaign landing pages (template with `no-form`, so the shared form does
+not replace it). It asks for work email, role and the problem. `full` adds team size and
+timeline; `compact` is the narrow stacked card used in a hero. Field labels and options live in
+`form.js`. Extra optional rows: `Microcopy` (under the button) and `Secondary Line` (in the
+intro, keeps links). Write Title as plain text.
+
+The contact Worker requires a name and emails only name, phone, email, industry and
+description. The lead form therefore sends the email as the name and appends role, team size,
+timeline and page path to the description. No Worker change is needed.
