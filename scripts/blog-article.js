@@ -1,5 +1,6 @@
 import { buildBlock, toClassName } from './aem.js';
 import { prepareBlogCTA } from './blog-page.js';
+import losslessPicture from './lossless-picture.js';
 import {
   findAuthor, loadIndex, normalizeArticles, parseTags,
 } from './blog-index.js';
@@ -316,6 +317,7 @@ function decorateFigures(article) {
     if (!picture || paragraph.textContent.trim() || paragraph.children.length !== 1) return;
     const caption = paragraph.nextElementSibling;
     const figure = element('figure');
+    losslessPicture(picture, '(min-width: 900px) 800px, 100vw');
     figure.append(picture);
     if (caption?.matches('p') && /^Figure\s*[:\d]/i.test(caption.textContent.trim())) {
       const text = element('figcaption');

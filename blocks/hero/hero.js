@@ -1,4 +1,5 @@
 import { createOptimizedPicture, loadScript } from '../../scripts/aem.js';
+import losslessPicture from '../../scripts/lossless-picture.js';
 
 /** Native Docs paragraphs and soft breaks must separate words in plain-text cells. */
 function cellText(cell) {
@@ -370,6 +371,9 @@ export default function decorate(block) {
   block.replaceChildren();
   block.append(content);
   if (article && media.hasChildNodes()) {
+    media.querySelectorAll('picture').forEach((picture) => {
+      losslessPicture(picture, '(min-width: 1232px) 1200px, 100vw');
+    });
     media.querySelectorAll('img').forEach((image) => {
       image.loading = 'eager';
       image.setAttribute('fetchpriority', 'high');
